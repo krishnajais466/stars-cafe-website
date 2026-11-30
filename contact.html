@@ -70,18 +70,19 @@
       <p><a class="btn" href="tel:+919326222019">Reserve a Table</a></p>
       <p class="muted">Tapping "Reserve a Table" calls the cafe on 9326222019 — no booking form, just a direct phone call.</p>
       <p>WhatsApp: <a href="https://wa.me/919326222019" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
-      <p>Email: <a href="mailto:starscafe466@gmail.com">starscafe466@gmail.com</a></p>
+      <p>Email: <a href="mailto:starscafe424@gmail.com">starscafe424@gmail.com</a></p>
       <p>Address: B-01, Laxmi Dhule Complex, near Achole Talav Gate No. 2, Nalasopara East, Palghar 401209</p>
       <p>Hours: 9am&ndash;11pm, every day</p>
       <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Star%27s+Cafe+Nalasopara+East" target="_blank" rel="noopener">Get Directions on Google Maps &rarr;</a></p>
       <p><a href="https://www.instagram.com/stars_cafe_since2022" target="_blank" rel="noopener">Instagram — @stars_cafe_since2022</a></p>
 
       <h3>Send us an enquiry</h3>
-      <!-- Netlify Form: plain HTML form (no JS submit) so Netlify captures submissions.
-           No action attribute = Netlify shows its default thank-you page after sending. -->
-      <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="contact-form form-card">
-        <input type="hidden" name="form-name" value="contact">
-        <p class="hp-field"><label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field"></label></p>
+      <!-- Web3Forms: plain HTML form (no JS submit). Submissions go to krishnajais4666@gmail.com. -->
+      <form name="contact" method="POST" action="https://api.web3forms.com/submit" class="contact-form form-card">
+        <input type="hidden" name="access_key" value="e159125d-242b-4a3b-9e75-4931caefe74b">
+        <input type="hidden" name="subject" value="Star's Cafe — New contact enquiry">
+        <input type="hidden" name="from_name" value="Star's Cafe Website">
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
         <div class="row">
           <div><label for="cfName">Your name *</label><input id="cfName" name="name" type="text" placeholder="Your name" required></div>
           <div><label for="cfPhone">Phone *</label><input id="cfPhone" name="phone" type="tel" placeholder="Your phone number" required></div>
@@ -89,7 +90,7 @@
         <label for="cfEmail">Email (optional)</label>
         <input id="cfEmail" name="email" type="email" placeholder="you@example.com">
         <label for="cfType">What is this about?</label>
-        <select id="cfType" name="subject">
+        <select id="cfType" name="enquiry-type">
           <option value="Enquiry">Enquiry</option>
           <option value="Birthday Booking">Birthday Booking</option>
           <option value="Feedback">Feedback</option>
@@ -125,7 +126,7 @@
         <h3>Contact</h3>
         <p>B-01, Laxmi Dhule Complex, near Achole Talav Gate No. 2, Nalasopara East, Palghar 401209</p>
         <p>Phone: <a href="tel:+919326222019">9326222019</a></p>
-        <p>Email: <a href="mailto:starscafe466@gmail.com">starscafe466@gmail.com</a></p>
+        <p>Email: <a href="mailto:starscafe424@gmail.com">starscafe424@gmail.com</a></p>
         <p>Open 9am&ndash;11pm, every day</p>
         <p class="pure-veg-badge small"><span class="veg-mark" aria-hidden="true"></span>100% Pure Veg</p>
         <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Star%27s+Cafe+Nalasopara+East" target="_blank" rel="noopener">Get Directions</a></p>
