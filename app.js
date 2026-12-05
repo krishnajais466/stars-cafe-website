@@ -1,7 +1,7 @@
-/* Star's Cafe — Nalasopara East. DISPLAY / MARKETING website, NO ordering.
+/* Star's Cafe, Nalasopara East. DISPLAY / MARKETING website, NO ordering.
    Plain JS, no backend. Data lives in localStorage.
    NOTE: menu below is the REAL menu from the cafe's printed menu photos
-   (received 19 Nov 2026) — prices exactly as written on the menu. */
+   (received 19 Nov 2026), prices exactly as written on the menu. */
 'use strict';
 
 var LS = { menu:'sc_menu', banners:'sc_banners', pkgs:'sc_pkgs', terms:'sc_terms', bookings:'sc_bookings', combo:'sc_combo', loyalty:'sc_loyalty', session:'sc_session', catorder:'sc_cat_order', contact:'sc_contact' };
@@ -12,26 +12,26 @@ function rs(n){ return '\u20B9' + Number(n||0).toLocaleString('en-IN'); }
 
 /* ---------- Default data (real menu, 19 Nov 2026) ---------- */
 var DEFAULT_MENU = [
-  {id:'m1', name:'Pizza\'s Combo', cat:'Combo Packs', price:499, veg:true, img:'pizza', out:false, desc:'Paneer pizza, Onion pizza, Capsicum pizza, Corn pizza'},
-  {id:'m2', name:'Burger Combo', cat:'Combo Packs', price:299, veg:true, img:'sandwich', out:false, desc:'Peri Peri Burger, Cheese Burger, Fries, Coke / Thumbs up'},
+  {id:'m1', name:'Pizza\'s Combo', cat:'Combo Packs', price:499, veg:true, img:'pizza', out:false, desc:'Paneer pizza, Onion pizza, Capsicum pizza, Corn pizza (includes 4 pizza)'},
+  {id:'m2', name:'Burger Combo', cat:'Combo Packs', price:299, veg:true, img:'sandwich', out:false, desc:'Peri Peri Burger, Cheese Burger, Fries, Coke / Thumbs up (two burger, one French fries, one coke)'},
   {id:'m3', name:'Icecream Combo', cat:'Combo Packs', price:199, veg:true, img:'dessert', out:false, desc:'Vanilla, Chocolate, Strawberry, Butterscotch'},
-  {id:'m4', name:'Pasta Combo', cat:'Combo Packs', price:299, veg:true, img:'default', out:false, desc:'White Sauce pasta, Pink Sauce pasta, Red Sauce pasta'},
-  {id:'m5', name:'Jain pizza', cat:'Pizza', price:149, veg:true, img:'pizza', out:false},
-  {id:'m6', name:'Cheese pizza', cat:'Pizza', price:149, veg:true, img:'pizza', out:false},
-  {id:'m7', name:'Corn pizza', cat:'Pizza', price:159, veg:true, img:'pizza', out:false},
-  {id:'m8', name:'Veg cheese pizza', cat:'Pizza', price:159, veg:true, img:'pizza', out:false},
-  {id:'m9', name:'Paneer pizza', cat:'Pizza', price:169, veg:true, img:'pizza', out:false},
-  {id:'m10', name:'Tandoori paneer pizza', cat:'Pizza', price:199, veg:true, img:'pizza', out:false},
+  {id:'m4', name:'Pasta Combo', cat:'Combo Packs', price:299, veg:true, img:'default', out:false, desc:'White Sauce pasta, Pink Sauce pasta, Red Sauce pasta (two flavour pasta and one coke)'},
+  {id:'m5', name:'Jain pizza', cat:'Pizza', price:169, veg:true, img:'pizza', out:false},
+  {id:'m6', name:'Cheese pizza', cat:'Pizza', price:169, veg:true, img:'pizza', out:false},
+  {id:'m7', name:'Corn pizza', cat:'Pizza', price:169, veg:true, img:'pizza', out:false},
+  {id:'m8', name:'Veg cheese pizza', cat:'Pizza', price:169, veg:true, img:'pizza', out:false},
+  {id:'m9', name:'Paneer pizza', cat:'Pizza', price:199, veg:true, img:'pizza', out:false},
+  {id:'m10', name:'Tandoori paneer pizza', cat:'Pizza', price:249, veg:true, img:'pizza', out:false},
   {id:'m11', name:'Paneer Barbeque pizza', cat:'Pizza', price:249, veg:true, img:'pizza', out:false},
   {id:'m12', name:'Star\'s special pizza', cat:'Pizza', price:299, veg:true, img:'pizza', out:false},
-  {id:'m13', name:'Veg Sandwich', cat:'Sandwich', price:69, veg:true, img:'sandwich', out:false},
+  {id:'m13', name:'Veg Sandwich', cat:'Sandwich', price:79, veg:true, img:'sandwich', out:false},
   {id:'m14', name:'Veg toast Sandwich', cat:'Sandwich', price:89, veg:true, img:'sandwich', out:false},
   {id:'m15', name:'Veg Cheese Toast sandwich', cat:'Sandwich', price:99, veg:true, img:'sandwich', out:false},
   {id:'m16', name:'Veg cheese grilled Sandwich', cat:'Sandwich', price:149, veg:true, img:'sandwich', out:false},
   {id:'m17', name:'Tandoori paneer Sandwich', cat:'Sandwich', price:159, veg:true, img:'sandwich', out:false},
-  {id:'m18', name:'Veg Burger', cat:'Burger', price:59, veg:true, img:'sandwich', out:false},
+  {id:'m18', name:'Veg Burger', cat:'Burger', price:69, veg:true, img:'sandwich', out:false},
   {id:'m19', name:'Peri Peri burger', cat:'Burger', price:79, veg:true, img:'sandwich', out:false},
-  {id:'m20', name:'Double burger', cat:'Burger', price:89, veg:true, img:'sandwich', out:false},
+  {id:'m20', name:'Double burger', cat:'Burger', price:99, veg:true, img:'sandwich', out:false},
   {id:'m21', name:'Cheese burger', cat:'Burger', price:99, veg:true, img:'sandwich', out:false},
   {id:'m22', name:'D cheese burger', cat:'Burger', price:109, veg:true, img:'sandwich', out:false},
   {id:'m23', name:'Paneer burger', cat:'Burger', price:149, veg:true, img:'sandwich', out:false},
@@ -40,7 +40,7 @@ var DEFAULT_MENU = [
   {id:'m26', name:'Red Sauce Pasta', cat:'Pasta', price:149, veg:true, img:'default', out:false},
   {id:'m27', name:'White Sauce Pasta', cat:'Pasta', price:149, veg:true, img:'default', out:false},
   {id:'m28', name:'Pink Sauce Pasta', cat:'Pasta', price:149, veg:true, img:'default', out:false},
-  {id:'m29', name:'Plan Fries', cat:'Fries', price:89, veg:true, img:'fries', out:false},
+  {id:'m29', name:'Plain Fries', cat:'Fries', price:99, veg:true, img:'fries', out:false},
   {id:'m30', name:'Cheese Fries', cat:'Fries', price:109, veg:true, img:'fries', out:false},
   {id:'m31', name:'Peri Peri Fries', cat:'Fries', price:109, veg:true, img:'fries', out:false},
   {id:'m32', name:'Peri Peri cheese Fries', cat:'Fries', price:149, veg:true, img:'fries', out:false},
@@ -65,23 +65,23 @@ var DEFAULT_MENU = [
   {id:'m51', name:'Lemon Tea', cat:'Tea', price:25, veg:true, img:'drinks', out:false},
   {id:'m52', name:'Chocolate Tea', cat:'Tea', price:30, veg:true, img:'drinks', out:false},
   {id:'m53', name:'Green Tea', cat:'Tea', price:35, veg:true, img:'drinks', out:false},
-  {id:'m54', name:'Regular Coffee', cat:'Coffee', price:25, veg:true, img:'drinks', out:false},
   {id:'m55', name:'Black Coffee', cat:'Coffee', price:20, veg:true, img:'drinks', out:false},
+  {id:'m54', name:'Regular Coffee', cat:'Coffee', price:30, veg:true, img:'drinks', out:false},
   {id:'m56', name:'Chocolate Coffee', cat:'Coffee', price:35, veg:true, img:'drinks', out:false},
-  {id:'m57', name:'Cold Coffee', cat:'Coffee', price:79, veg:true, img:'drinks', out:false},
-  {id:'m58', name:'Choclate Cold Coffee', cat:'Coffee', price:89, veg:true, img:'drinks', out:false},
-  {id:'m59', name:'Cold Coffee Icecream', cat:'Coffee', price:109, veg:true, img:'drinks', out:false},
+  {id:'m57', name:'Cold Coffee', cat:'Coffee', price:89, veg:true, img:'drinks', out:false},
+  {id:'m58', name:'Chocolate Cold Coffee', cat:'Coffee', price:99, veg:true, img:'drinks', out:false},
+  {id:'m59', name:'Cold Coffee Icecream', cat:'Coffee', price:149, veg:true, img:'drinks', out:false},
   {id:'m60', name:'Mint Mojito', cat:'Mojito', price:79, veg:true, img:'drinks', out:false},
   {id:'m61', name:'Lemon Mojito', cat:'Mojito', price:79, veg:true, img:'drinks', out:false},
   {id:'m62', name:'Green Apple Mojito', cat:'Mojito', price:79, veg:true, img:'drinks', out:false},
   {id:'m63', name:'Peach Mojito', cat:'Mojito', price:79, veg:true, img:'drinks', out:false},
   {id:'m64', name:'Strawberry Mojito', cat:'Mojito', price:79, veg:true, img:'drinks', out:false},
   {id:'m65', name:'Blue Lagoon Mojito', cat:'Mojito', price:89, veg:true, img:'drinks', out:false},
-  {id:'m66', name:'Lemon Ice Tea', cat:'Ice Tea', price:49, veg:true, img:'drinks', out:false},
-  {id:'m67', name:'Chocolate Ice Tea', cat:'Ice Tea', price:59, veg:true, img:'drinks', out:false},
-  {id:'m68', name:'Strawberry Ice Tea', cat:'Ice Tea', price:59, veg:true, img:'drinks', out:false},
-  {id:'m69', name:'Vannilla milkshake', cat:'Milkshake', price:79, veg:true, img:'drinks', out:false},
-  {id:'m70', name:'Chocolate milkshake', cat:'Milkshake', price:89, veg:true, img:'drinks', out:false},
+  {id:'m66', name:'Lemon Ice Tea', cat:'Ice Tea', price:99, veg:true, img:'drinks', out:false},
+  {id:'m67', name:'Chocolate Ice Tea', cat:'Ice Tea', price:99, veg:true, img:'drinks', out:false},
+  {id:'m68', name:'Strawberry Ice Tea', cat:'Ice Tea', price:99, veg:true, img:'drinks', out:false},
+  {id:'m69', name:'Vannilla milkshake', cat:'Milkshake', price:99, veg:true, img:'drinks', out:false},
+  {id:'m70', name:'Chocolate milkshake', cat:'Milkshake', price:99, veg:true, img:'drinks', out:false},
   {id:'m71', name:'Pineapple milkshake', cat:'Milkshake', price:99, veg:true, img:'drinks', out:false},
   {id:'m72', name:'Oreo milkshake', cat:'Milkshake', price:99, veg:true, img:'drinks', out:false},
   {id:'m73', name:'Mango milkshake', cat:'Milkshake', price:99, veg:true, img:'drinks', out:false},
@@ -92,11 +92,10 @@ var DEFAULT_MENU = [
   {id:'m78', name:'Oreo Freakshake', cat:'Freakshake', price:149, veg:true, img:'dessert', out:false},
   {id:'m79', name:'Kitkat Freakshake', cat:'Freakshake', price:149, veg:true, img:'dessert', out:false},
   {id:'m80', name:'Brownie Freakshake', cat:'Freakshake', price:149, veg:true, img:'dessert', out:false},
-  {id:'m81', name:'Hot Chocolate', cat:'Dessert', price:79, veg:true, img:'dessert', out:false},
-  {id:'m82', name:'Brownie', cat:'Dessert', price:99, veg:true, img:'dessert', out:false},
-  {id:'m83', name:'Choco Lava Cake', cat:'Dessert', price:99, veg:true, img:'dessert', out:false},
-  {id:'m84', name:'Chocolate Brownie', cat:'Dessert', price:129, veg:true, img:'dessert', out:false},
-  {id:'m85', name:'Sizzler Brownie', cat:'Dessert', price:199, veg:true, img:'dessert', out:false},
+  {id:'m81', name:'Hot Chocolate', cat:'Dessert', price:99, veg:true, img:'dessert', out:false},
+  {id:'m82', name:'Brownie', cat:'Dessert', price:149, veg:true, img:'dessert', out:false},
+  {id:'m83', name:'Choco Lava Cake', cat:'Dessert', price:149, veg:true, img:'dessert', out:false},
+  {id:'m84', name:'Chocolate Brownie', cat:'Dessert', price:179, veg:true, img:'dessert', out:false},
   {id:'m86', name:'Extra Cheese', cat:'Add-Ons', price:49, veg:true, img:'default', out:false},
   {id:'m87', name:'Extra Paneer', cat:'Add-Ons', price:39, veg:true, img:'default', out:false},
   {id:'m88', name:'Extra Mushroom', cat:'Add-Ons', price:39, veg:true, img:'default', out:false},
@@ -105,12 +104,14 @@ var DEFAULT_MENU = [
   {id:'m91', name:'Water', cat:'Drinks', price:15, veg:true, img:'drinks', out:false},
   {id:'m92', name:'Coolsberg', cat:'Drinks', price:149, veg:true, img:'drinks', out:false},
   {id:'m93', name:'Redbull', cat:'Drinks', price:149, veg:true, img:'drinks', out:false},
-  {id:'m94', name:'Coke', cat:'Drinks', price:25, veg:true, img:'drinks', out:false},
-  {id:'m95', name:'Thumps up', cat:'Drinks', price:25, veg:true, img:'drinks', out:false},
+  {id:'m94', name:'Coke', cat:'Drinks', price:30, veg:true, img:'drinks', out:false},
+  {id:'m95', name:'Thumbs Up', cat:'Drinks', price:30, veg:true, img:'drinks', out:false},
+  {id:'m96', name:'Diet Coke', cat:'Drinks', price:55, veg:true, img:'drinks', out:false},
+  {id:'m97', name:'Monster', cat:'Drinks', price:150, veg:true, img:'drinks', out:false},
 ];
 var DEFAULT_BANNERS = [
-  {id:'b1', title:'Birthday bookings are open!', text:'Celebrate at Star\u2019s Cafe — packages from \u20B91,499. Enquire on WhatsApp in one tap.', kind:'birthday', enabled:true},
-  {id:'b2', title:'Pizza\u2019s Combo — four pizzas at \u20B9499', text:'Paneer, Onion, Capsicum and Corn pizza in one combo — ask at the counter.', kind:'offer', enabled:true},
+  {id:'b1', title:'Birthday bookings are open!', text:'Celebrate at Star\u2019s Cafe, packages from \u20B91,499. Enquire on WhatsApp in one tap.', kind:'birthday', enabled:true},
+  {id:'b2', title:'Pizza\u2019s Combo, four pizzas at \u20B9499', text:'Paneer, Onion, Capsicum and Corn pizza in one combo, ask at the counter.', kind:'offer', enabled:true},
   {id:'b3', title:'Open 9am \u2013 11pm, every day', text:'Veg cafe, dine-in, takeout, delivery & outdoor seating. \u20B9350 for two.', kind:'offer', enabled:true}
 ];
 var DEFAULT_PKGS = [
@@ -118,10 +119,10 @@ var DEFAULT_PKGS = [
   {id:'p2', name:'Premium', price:2999, features:['3 hours, up to 20 guests','Full decoration + balloons','1 cake (1kg)','Snacks + mocktails for guests','Photo corner'], featured:true},
   {id:'p3', name:'Deluxe', price:4999, features:['4 hours, up to 30 guests','Premium decoration + theme','1 cake (2kg)','Full snacks + shakes','Dedicated host + photography'], featured:false}
 ];
-/* Combo of the Day and Loyalty Offer — owner-editable, shown on the site
+/* Combo of the Day and Loyalty Offer, owner-editable, shown on the site
    when enabled. The Combo of the Day is a real menu combo (Burger Combo). */
-var DEFAULT_COMBO = { enabled:true, name:'Burger Combo', items:'Peri Peri Burger + Cheese Burger + Fries + Coke / Thumbs up', price:299, banner:'Today only — our most-loved combo at one special price!' };
-var DEFAULT_LOYALTY = { enabled:true, title:'Loyalty Offer', text:'Order 5 times, get a coffee free!', terms:'One stamp per visit above \u20B9199. Collect 5 stamps and get a free hot coffee. Stamps are tracked in the cafe — please ask staff after every visit. Not valid with other offers. The cafe may change or stop this offer at any time.' };
+var DEFAULT_COMBO = { enabled:true, name:'Burger Combo', items:'Peri Peri Burger + Cheese Burger + Fries + Coke / Thumbs up', price:299, banner:'Today only, our most-loved combo at one special price!' };
+var DEFAULT_LOYALTY = { enabled:true, title:'Loyalty Offer', text:'Order 5 times, get a coffee free!', terms:'One stamp per visit above \u20B9199. Collect 5 stamps and get a free hot coffee. Stamps are tracked in the cafe, please ask staff after every visit. Not valid with other offers. The cafe may change or stop this offer at any time.' };
 var DEFAULT_TERMS = ['1. A birthday booking is confirmed only after advance payment. Without advance payment, the slot is not held.',
 '2. Cancellation: cancel 48 hours or more before the slot for a full refund of the advance. Cancel less than 48 hours before, and the advance is non-refundable.',
 '3. Your time slot is fixed. Extra time beyond your slot is charged per hour, if the slot is free.',
@@ -136,9 +137,9 @@ var DEFAULT_TERMS = ['1. A birthday booking is confirmed only after advance paym
 var TIME_SLOTS = ['11:00 AM - 1:00 PM','1:00 PM - 3:00 PM','3:00 PM - 5:00 PM','5:00 PM - 7:00 PM','7:00 PM - 9:00 PM','9:00 PM - 11:00 PM'];
 
 /* ---------- State ---------- */
-/* Menu version 2 = the real printed menu (19 Nov 2026). Browsers that
-   still hold the old placeholder menu (version 1) get the real menu. */
-var MENU_VERSION = 2;
+/* Menu version 3 = new prices from the cafe menu (5 Dec 2026). Browsers that
+   still hold an older menu get the new prices. */
+var MENU_VERSION = 3;
 var storedMenuVersion = null; try{ storedMenuVersion = localStorage.getItem('sc_menu_version'); }catch(e){}
 var menu = (storedMenuVersion === String(MENU_VERSION)) ? (load(LS.menu, null) || DEFAULT_MENU.slice()) : DEFAULT_MENU.slice();
 var banners = load(LS.banners, null) || DEFAULT_BANNERS.slice();
@@ -171,7 +172,7 @@ function compressImageFile(file, done, fail){
       try{
         var dataUrl = downscaleImage(img, 480, 0.72);
         if(dataUrl.length > MAX_PHOTO_BYTES) dataUrl = downscaleImage(img, 320, 0.6);
-        if(dataUrl.length > MAX_PHOTO_BYTES){ fail('That photo is too large even after shrinking — please try a smaller photo.'); return; }
+        if(dataUrl.length > MAX_PHOTO_BYTES){ fail('That photo is too large even after shrinking, please try a smaller photo.'); return; }
         done(dataUrl);
       }catch(e){ fail('Could not process that photo. Please try another one.'); }
     };
@@ -232,11 +233,11 @@ function removeMenuItemPhoto(id){
   renderOwner(); renderMenu();
 }
 var session = load(LS.session, null); /* 'owner' | null */
-/* Category order — owner-arrangeable (see moveCategory). Set after
+/* Category order, owner-arrangeable (see moveCategory). Set after
    CATEGORY_ORDER is defined below. 'All' is the filter tab, not a real
    category, but it stays first in this list. */
 var categoryOrder = null;
-/* Contact details — owner-editable in Settings, shown on the homepage. */
+/* Contact details, owner-editable in Settings, shown on the homepage. */
 var DEFAULT_CONTACT = { phone:'9326222019', email:'starscafe424@gmail.com', address:'B-01, Laxmi Dhule Complex, near Achole Talav Gate No. 2, Nalasopara East, Palghar 401209', hours:'Open 9am–11pm, every day', forTwo:'₹350 for two' };
 /* Contact version 1 = email corrected to starscafe424@gmail.com (19 Nov 2026).
    Browsers holding the old contact (starscafe466) get the corrected one. */
@@ -248,7 +249,7 @@ try{ localStorage.setItem('sc_contact_version', String(CONTACT_VERSION)); }catch
 save(LS.menu, menu); save(LS.banners, banners); save(LS.pkgs, packages); save(LS.terms, terms); save(LS.bookings, bookings); save(LS.combo, combo); save(LS.loyalty, loyalty); save(LS.contact, contact);
 
 /* ---------- Views / login (owner only) ---------- */
-/* Hamburger (three-line menu bar) — mobile navigation. */
+/* Hamburger (three-line menu bar), mobile navigation. */
 function toggleMobileMenu(){
   var m = document.getElementById('mobileMenu');
   var btn = document.getElementById('hamburgerBtn');
@@ -275,10 +276,10 @@ function goToSection(id){
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMobileMenu(); });
 
 function showView(name){
-  /* menu.html has no view sections — plain links handle navigation there. */
+  /* menu.html has no view sections, plain links handle navigation there. */
   if(!document.getElementById('view-site') || !document.getElementById('view-owner')) return;
   closeMobileMenu();
-  /* Owner view: NO animations at all — body.owner-mode kills every
+  /* Owner view: NO animations at all, body.owner-mode kills every
      animation/transition while the owner view is open (see styles.css).
      The public site keeps its animations. */
   try{ document.body.classList.toggle('owner-mode', name==='owner'); }catch(e){}
@@ -296,7 +297,7 @@ function showView(name){
 function login(role){
   var u = document.getElementById(role+'User').value.trim();
   var p = document.getElementById(role+'Pass').value;
-  /* Owner login — case-insensitive for both username and password. */
+  /* Owner login, case-insensitive for both username and password. */
   var ok = (role==='owner' && u.toLowerCase()==='aashi' && p.toLowerCase()==='starcafe@456');
   var msg = document.getElementById(role+'LoginMsg');
   if(!ok){ msg.textContent = 'Wrong username or password. Please try again.'; return; }
@@ -322,7 +323,7 @@ function logout(role){
 }
 /* Owner menu bar: jump to one of the five owner sections. Before login the
    sections are hidden, so just stay on the login box. No smooth scrolling
-   here — the owner view is animation-free. */
+   here, the owner view is animation-free. */
 function goToOwnerSection(id){
   var app = document.getElementById('ownerApp');
   if(!app || app.classList.contains('hidden')) return;
@@ -347,7 +348,7 @@ function renderBanners(){
     return '<button class="'+(i===bannerIdx?'active':'')+'" onclick="bannerIdx='+i+';renderBanners()" aria-label="Banner '+(i+1)+'">'+(i+1)+'</button>';
   }).join('');
 }
-/* Combo of the Day + Loyalty Offer — shown on the site only when enabled. */
+/* Combo of the Day + Loyalty Offer, shown on the site only when enabled. */
 function renderCombo(){
   var area = document.getElementById('comboArea');
   if(!area) return;
@@ -377,7 +378,7 @@ function categories(){
 }
 function renderMenu(){
   /* Full menu lives on menu.html only. On the homepage there is no
-     categoryChips/menuGrid — the preview is rendered by renderMenuPreview. */
+     categoryChips/menuGrid, the preview is rendered by renderMenuPreview. */
   var chips = document.getElementById('categoryChips');
   var grid = document.getElementById('menuGrid');
   if(!chips || !grid) return;
@@ -397,7 +398,7 @@ function renderMenu(){
   if(!list.length){ grid.innerHTML = '<p class="muted">No items match. Try another search or category.</p>'; return; }
   grid.innerHTML = list.map(function(m){
     /* Traditional compact row: name, veg dot and price on the left,
-       food image on the right. No descriptions / specifications. Display only — no cart. */
+       food image on the right. No descriptions / specifications. Display only, no cart. */
     return '<article class="menu-card '+(m.out?'out':'')+'">' +
       '<div class="menu-body"><h3>'+(m.veg?'<span class="veg-dot" title="Veg"></span>':'')+esc(m.name)+'</h3>' +
       '<p class="price">'+rs(m.price)+'</p>' +
@@ -410,7 +411,7 @@ function renderMenu(){
   }).join('');
 }
 
-/* Homepage menu preview — a few most-loved items + a link to menu.html.
+/* Homepage menu preview, a few most-loved items + a link to menu.html.
    The full menu lives on menu.html only. */
 var PREVIEW_IDS = ['m12','m9','m57','m78','m39','m18'];
 function renderMenuPreview(){
@@ -429,7 +430,7 @@ function renderMenuPreview(){
   }).join('');
 }
 
-/* Gallery showcase — a few most-loved items, large cards, no ordering. */
+/* Gallery showcase, a few most-loved items, large cards, no ordering. */
 var GALLERY_IDS = ['m12','m78','m57','m72','m9','m44'];
 function renderGallery(){
   var grid = document.getElementById('galleryGrid');
@@ -455,9 +456,9 @@ function renderPackages(){
   }).join('');
   var sel = document.getElementById('bkPackage');
   if(!sel) return;
-  sel.innerHTML = packages.map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+' — '+rs(p.price)+'</option>'; }).join('');
+  sel.innerHTML = packages.map(function(p){ return '<option value="'+p.id+'">'+esc(p.name)+', '+rs(p.price)+'</option>'; }).join('');
   var bfSel = document.getElementById('bfPackage');
-  if(bfSel) bfSel.innerHTML = packages.map(function(p){ return '<option value="'+p.name+' — '+rs(p.price)+'">'+esc(p.name)+' — '+rs(p.price)+'</option>'; }).join('');
+  if(bfSel) bfSel.innerHTML = packages.map(function(p){ return '<option value="'+p.name+', '+rs(p.price)+'">'+esc(p.name)+', '+rs(p.price)+'</option>'; }).join('');
   var bfTime = document.getElementById('bfTime');
   if(bfTime) bfTime.innerHTML = TIME_SLOTS.map(function(t){ return '<option>'+esc(t)+'</option>'; }).join('');
   var ts = document.getElementById('bkTime');
@@ -467,7 +468,7 @@ function selectPackage(id){
   document.getElementById('bkPackage').value = id;
   var p = packages.find(function(x){ return x.id===id; });
   var bfSel = document.getElementById('bfPackage');
-  if(p && bfSel) bfSel.value = p.name + ' — ' + rs(p.price);
+  if(p && bfSel) bfSel.value = p.name + ', ' + rs(p.price);
   document.getElementById('birthdayPanel').scrollIntoView({behavior:'smooth'});
 }
 function bookBirthdayWhatsApp(){
@@ -484,8 +485,8 @@ function bookBirthdayWhatsApp(){
     'Package: ' + pkg.name + ' (' + rs(pkg.price) + ')',
     'Date: ' + date, 'Time slot: ' + time,
     'Name: ' + name, 'Phone: ' + phone,
-    'Guests: ' + (guests||'—'),
-    'Note: ' + (note||'—'),
+    'Guests: ' + (guests||'Not given'),
+    'Note: ' + (note||'Not given'),
     'Please confirm my booking. Thank you!'];
   bookings.unshift({id:'B'+Date.now(), pkg:pkg.name, date:date, time:time, name:name, phone:phone, guests:guests, note:note});
   save(LS.bookings, bookings);
@@ -560,7 +561,7 @@ function addMenuItem(){
 
 /* ---------- Owner ---------- */
 function renderOwner(){
-  /* menu.html has no owner view — plain links handle navigation there. */
+  /* menu.html has no owner view, plain links handle navigation there. */
   if(!document.getElementById('ownerLogin') || !document.getElementById('ownerApp')) return;
   var logged = session==='owner';
   document.getElementById('ownerLogin').classList.toggle('hidden', logged);
@@ -570,7 +571,7 @@ function renderOwner(){
   document.getElementById('ownBannerCount').textContent = banners.length;
   document.getElementById('ownPkgCount').textContent = packages.length;
   document.getElementById('ownBookingCount').textContent = bookings.length;
-  /* Menu — grouped by category, in the owner's arranged order. Each item
+  /* Menu, grouped by category, in the owner's arranged order. Each item
      can be edited (name / category / price / veg), moved up/down inside its
      category, deleted, marked unavailable, or given a photo. */
   var cats = categories().filter(function(c){return c!=='All';});
@@ -601,7 +602,7 @@ function renderOwner(){
           '<button class="btn small secondary" onclick="deleteMenuItem(\''+m.id+'\')">Delete</button></p></div>';
       }).join('') + '</div>';
   }).join('');
-  /* Arrange categories — the order above, with up/down controls. */
+  /* Arrange categories, the order above, with up/down controls. */
   document.getElementById('categoryArrange').innerHTML = cats.map(function(cat, i){
     return '<div class="order-card"><h3>'+(i+1)+'. '+esc(cat)+'</h3>' +
       '<p><button class="btn small secondary" onclick="moveCategory(\''+esc(cat)+'\',-1)">↑ Move up</button> ' +
@@ -649,7 +650,7 @@ function renderOwner(){
     '<label for="contact-fortwo">Price for two</label><input type="text" id="contact-fortwo" value="'+esc(contact.forTwo)+'">' +
     '<p><button class="btn small" onclick="saveContact()">Save contact details</button></p></div>';
   document.getElementById('ownerBookings').innerHTML = bookings.length ?
-    bookings.map(function(b){ return '<div class="order-card"><h3>'+esc(b.pkg)+' — '+esc(b.date)+' '+esc(b.time)+'</h3><p>'+esc(b.name)+' &middot; '+esc(b.phone)+' &middot; Guests: '+esc(b.guests||'—')+'</p><p class="muted">'+esc(b.note||'')+'</p></div>'; }).join('') :
+    bookings.map(function(b){ return '<div class="order-card"><h3>'+esc(b.pkg)+', '+esc(b.date)+' '+esc(b.time)+'</h3><p>'+esc(b.name)+' &middot; '+esc(b.phone)+' &middot; Guests: '+esc(b.guests||'Not given')+'</p><p class="muted">'+esc(b.note||'')+'</p></div>'; }).join('') :
     '<p class="muted">No birthday enquiries yet in this browser.</p>';
 }
 function savePackage(id){
@@ -702,7 +703,7 @@ function saveTerms(){
   save(LS.terms, terms); renderTerms();
   document.getElementById('termsSaved').textContent = 'Saved.';
 }
-/* Contact details — shown on the homepage (location panel, contact panel,
+/* Contact details, shown on the homepage (location panel, contact panel,
    footer) via [data-contact-*] hooks in index.html. */
 function renderContact(){
   var digits = contact.phone.replace(/\D/g, '');
@@ -730,7 +731,7 @@ function saveContact(){
 /* ---------- Big, obvious scroll-in animations (19 Nov 2026) ----------
    Why the old animations looked invisible: (1) a 1.5s timer forced EVERY
    .reveal element visible, so by the time the user scrolled down, nothing
-   was left to animate; (2) the transition was only 0.3s / 18px — too fast
+   was left to animate; (2) the transition was only 0.3s / 18px, too fast
    and too small to notice; (3) content rendered by JS after load (menu
    cards on tab clicks / search, banners rotating every 8s, packages) was
    never re-observed. Fixed: no blanket timer, 0.7s / 40px in CSS, and a
@@ -759,7 +760,7 @@ function observeReveals(scope){
 if(typeof MutationObserver !== 'undefined' && document.body){
   new MutationObserver(function(){ observeReveals(document); }).observe(document.body, {childList:true, subtree:true});
 }
-/* Safety, run once: content already on screen must never stay hidden —
+/* Safety, run once: content already on screen must never stay hidden,
    reveal only what is actually in the viewport, never the whole page. */
 setTimeout(function(){
   document.querySelectorAll('.reveal:not(.visible)').forEach(function(el){
@@ -768,7 +769,51 @@ setTimeout(function(){
   });
 }, 900);
 
+
+/* Web3Forms contact, birthday and job forms: send with fetch and show a
+   plain success or error message on this site, so the visitor never lands
+   on the Web3Forms generic page. Access keys and destinations are unchanged.
+   Without JavaScript the plain form still posts to Web3Forms as before. */
+function resetWeb3Form(formName){
+  var form = document.forms[formName];
+  var ok = document.getElementById(formName + 'FormSuccess');
+  if(form) form.classList.remove('hidden');
+  if(ok) ok.classList.add('hidden');
+}
+function initWeb3Forms(){
+  document.querySelectorAll('form[action*="web3forms"]').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok = document.getElementById(form.name + 'FormSuccess');
+      var err = document.getElementById(form.name + 'FormError');
+      var btn = form.querySelector('button[type="submit"]');
+      if(err) err.classList.add('hidden');
+      if(btn){ btn.disabled = true; btn.textContent = 'Sending...'; }
+      fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(btn){ btn.disabled = false; btn.textContent = btn.getAttribute('data-label') || 'Send'; }
+          if(data && data.success){
+            form.reset();
+            form.classList.add('hidden');
+            if(ok){ ok.classList.remove('hidden'); ok.scrollIntoView({behavior:'smooth', block:'center'}); }
+          } else if(err){
+            err.classList.remove('hidden');
+            err.scrollIntoView({behavior:'smooth', block:'center'});
+          }
+        })
+        .catch(function(){
+          if(btn){ btn.disabled = false; btn.textContent = btn.getAttribute('data-label') || 'Send'; }
+          if(err){ err.classList.remove('hidden'); err.scrollIntoView({behavior:'smooth', block:'center'}); }
+        });
+    });
+    var btn = form.querySelector('button[type="submit"]');
+    if(btn && !btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+  });
+}
+
 /* ---------- Init ---------- */
+initWeb3Forms();
 renderBanners();
 renderCombo();
 renderLoyalty();
@@ -780,7 +825,7 @@ renderTerms();
 renderContact();
 setInterval(renderBanners, 8000); /* rotate banners */
 /* Owner access: the hamburger menu's small bottom "Owner" link, plus the
-   hidden #owner URL (index.html#owner) — no Owner button on the main page. */
+   hidden #owner URL (index.html#owner), no Owner button on the main page. */
 function openOwnerFromHash(){ if(window.location.hash === '#owner') showView('owner'); }
 openOwnerFromHash();
 window.addEventListener('hashchange', openOwnerFromHash);
@@ -795,5 +840,5 @@ var headerEl = document.querySelector('header');
 function onPageScroll(){ if(headerEl) headerEl.classList.toggle('scrolled', window.scrollY > 40); }
 window.addEventListener('scroll', onPageScroll, {passive:true});
 onPageScroll();
-/* Big, obvious scroll-in animations — the helper above does the work. */
+/* Big, obvious scroll-in animations, the helper above does the work. */
 observeReveals(document);

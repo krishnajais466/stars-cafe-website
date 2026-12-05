@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Bookings — Star's Cafe, Nalasopara East</title>
-<meta name="description" content="Celebrate your birthday at Star's Cafe, Nalasopara East — birthday packages, date and time slots, enquire on WhatsApp or by form.">
-<link rel="icon" href="logo.jpg">
+<title>Birthday Bookings, Star's Cafe, Nalasopara East</title>
+<meta name="description" content="Celebrate your birthday at Star's Cafe, Nalasopara East, birthday packages, date and time slots, enquire on WhatsApp or by form.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,7 +38,7 @@
     </button>
   </div>
   <!-- Mobile hamburger menu (three-line menu bar): shown on phones only.
-       Owner access lives here, small at the bottom of the menu — no Owner
+       Owner access lives here, small at the bottom of the menu, no Owner
        button on the main page header or hero. -->
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
     <a href="index.html" onclick="closeMobileMenu()">Home</a>
@@ -63,10 +64,10 @@
 <main>
   <section aria-label="Birthday bookings">
     <h1 class="section-title">Birthday Bookings</h1>
-    <p class="muted section-sub">Celebrate your birthday at Star's Cafe — pick a package, date and time.</p>
+    <p class="muted section-sub">Celebrate your birthday at Star's Cafe, pick a package, date and time.</p>
     <div class="panel" id="birthdayPanel">
       <h2>Birthday bookings</h2>
-      <p>Celebrate your birthday at Star's Cafe. Pick a package, date and time — send the enquiry straight to the cafe on WhatsApp and we will confirm your booking.</p>
+      <p>Celebrate your birthday at Star's Cafe. Pick a package, date and time, send the enquiry straight to the cafe on WhatsApp and we will confirm your booking.</p>
       <p class="notice"><b>Who can book:</b> Bookings must be made by a parent or guardian, or by someone 18 or older. Bookings for children under 18 need a parent or guardian to book.</p>
       <div class="pkg-grid" id="packageGrid"></div>
       <h3>Enquire about a birthday</h3>
@@ -89,7 +90,7 @@
       <!-- Web3Forms: plain HTML form (no JS submit). Submissions go to krishnajais4666@gmail.com. -->
       <form name="birthday" method="POST" action="https://api.web3forms.com/submit" class="contact-form form-card">
         <input type="hidden" name="access_key" value="4d40faf6-1b77-4546-a067-fc1cd3ce43fb">
-        <input type="hidden" name="subject" value="Star's Cafe — New birthday enquiry">
+        <input type="hidden" name="subject" value="Star's Cafe, New birthday enquiry">
         <input type="hidden" name="from_name" value="Star's Cafe Website">
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
         <div class="row">
@@ -105,10 +106,17 @@
           <div><label for="bfGuests">Guests</label><input id="bfGuests" name="guests" type="number" min="1" placeholder="e.g. 15"></div>
         </div>
         <label for="bfMessage">Message</label>
-        <textarea id="bfMessage" name="message" rows="3" placeholder="Cake, decoration, theme — anything we should know?"></textarea>
+        <textarea id="bfMessage" name="message" rows="3" placeholder="Cake, decoration, theme, anything we should know?"></textarea>
         <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to Star's Cafe using my details to reply to this birthday enquiry. See our <a href="privacy.html">Privacy Policy</a>.</label>
         <p style="margin-top:14px"><button type="submit" class="btn block">Send birthday enquiry</button></p>
       </form>
+
+      <div class="form-success hidden" id="birthdayFormSuccess" role="status">
+        <h3>Thank you</h3>
+        <p>Thank you. Your birthday enquiry was sent. We will confirm it by phone or WhatsApp.</p>
+        <p><button type="button" class="btn secondary" onclick="resetWeb3Form('birthday')">Send another message</button></p>
+      </div>
+      <p class="form-error hidden" id="birthdayFormError" role="alert">Sorry, your message could not be sent. Please try again, or call us on 9326222019.</p>
     </div>
     <p style="text-align:center;margin-top:22px"><a class="btn" href="index.html">Back to home &rarr;</a></p>
   </section>
@@ -119,8 +127,8 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h3>Star's Cafe</h3>
-        <p>A warm, cosy veg cafe in Nalasopara East — serving pizza, coffee, freakshakes and birthdays since 2022.</p>
-        <p><a href="https://www.instagram.com/stars_cafe_since2022" target="_blank" rel="noopener">Instagram — @stars_cafe_since2022</a></p>
+        <p>A warm, cosy veg cafe in Nalasopara East, serving pizza, coffee, freakshakes and birthdays since 2022.</p>
+        <p><a href="https://www.instagram.com/stars_cafe_since2022" target="_blank" rel="noopener">Instagram, @stars_cafe_since2022</a></p>
       </div>
       <div class="footer-col">
         <h3>Quick links</h3>
@@ -150,5 +158,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

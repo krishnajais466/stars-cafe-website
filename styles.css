@@ -1,4 +1,4 @@
-/* Star's Cafe — Nalasopara East. DISPLAY / MARKETING site, no ordering.
+/* Star's Cafe, Nalasopara East. DISPLAY / MARKETING site, no ordering.
    Design matched to the selected UI images (traditional home / menu /
    birthday / gallery-contact / menu-bar / Zomato-Swiggy hero):
    warm pale-cream paper (#f6eeda), dark-brown serif headings, tan/caramel
@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);background-image:radial-gradient(rgba(169,124,82,.07) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);line-height:1.5}
-/* Links — NEVER default browser blue. MNC-style button system: every link
+/* Links, NEVER default browser blue. MNC-style button system: every link
    looks like a proper pill button / chip, clearly different from plain text.
    Primary action = filled purple pill (.btn), secondary = outlined cream pill
    (.btn.secondary), plain content links (phone, email, directions, Instagram)
@@ -26,7 +26,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-s
 a{color:var(--purple);text-decoration:none}
 a:visited{color:var(--purple)}
 /* Plain links inside page content: cream pill chips with a brown border,
-   purple fill on hover — a visible clickable action, never blue text. */
+   purple fill on hover, a visible clickable action, never blue text. */
 main a:not(.btn):not(.dl-btn):not(.chip):not(.brand){display:inline-block;background:var(--paper);border:1.5px solid var(--tan);border-radius:999px;padding:7px 15px;margin:3px 2px;font-weight:700;font-size:14px;color:var(--brown);box-shadow:0 2px 8px rgba(91,58,41,.10);transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
 main a:not(.btn):not(.dl-btn):not(.chip):not(.brand):hover{background:var(--purple);border-color:var(--purple);color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(91,42,134,.25)}
 main a:not(.btn):not(.dl-btn):not(.chip):not(.brand):visited{color:var(--brown)}
@@ -39,7 +39,7 @@ input,select,textarea{font-family:inherit;font-size:16px;padding:12px;border:1.5
 input:focus,select:focus,textarea:focus{outline:2px solid var(--purple2);border-color:var(--purple2)}
 label{font-family:var(--serif);font-weight:700;font-size:15px;display:block;margin:12px 0 4px;color:var(--brown)}
 
-/* Sticky header — cream paper bar with a brown double rule, like the images */
+/* Sticky header, cream paper bar with a brown double rule, like the images */
 header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:3px double var(--tan2);box-shadow:0 2px 10px rgba(91,58,41,.08)}
 .header-inner{max-width:1024px;margin:0 auto;padding:5px 14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
@@ -61,8 +61,8 @@ p{margin:6px 0}
 .notice{background:#fff3d6;border:1.5px solid #e6c87a;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
 .notice b{color:var(--brown)}
 /* Thin purple flourish divider under main headings, as in the images */
-#view-site>section>h1::after,#view-site>section>h2::after,#view-site .panel>h2::after,.section-title::after{content:"— ❧ —";display:block;color:var(--purple);font-size:16px;letter-spacing:6px;margin-top:6px;text-align:center}
-#view-site .hero h1::after{content:"— ❧ —";display:block;color:var(--purple);font-size:18px;letter-spacing:8px;margin-top:8px}
+#view-site>section>h1::after,#view-site>section>h2::after,#view-site .panel>h2::after,.section-title::after{content:"- ❧ -";display:block;color:var(--purple);font-size:16px;letter-spacing:6px;margin-top:6px;text-align:center}
+#view-site .hero h1::after{content:"- ❧ -";display:block;color:var(--purple);font-size:18px;letter-spacing:8px;margin-top:8px}
 .banner h2::after{content:none}
 
 /* Banners */
@@ -76,7 +76,7 @@ p{margin:6px 0}
 .banner-nav button{border:0;background:var(--border);width:34px;height:34px;border-radius:50%;font-weight:900}
 .banner-nav button.active{background:var(--purple);color:#fff}
 
-/* Toolbar — pill search + category strip with a brown double-rule frame,
+/* Toolbar, pill search + category strip with a brown double-rule frame,
    active tab in purple with a purple underline, as in the menu image */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .toolbar input{flex:1;min-width:180px;border-radius:999px}
@@ -88,7 +88,7 @@ p{margin:6px 0}
 .veg-toggle{display:flex;align-items:center;gap:8px;font-weight:700;margin:8px 0}
 .veg-toggle input{width:auto}
 
-/* Hamburger (three-line menu bar) — mobile only; desktop keeps the tab bar */
+/* Hamburger (three-line menu bar), mobile only; desktop keeps the tab bar */
 .hamburger{display:none;margin-left:auto;flex:0 0 42px;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:var(--paper);border:1.5px solid var(--tan);border-radius:12px;padding:0;transition:transform .2s ease,box-shadow .2s ease}
 .hamburger:active{transform:scale(.94)}
 .hamburger span{display:block;width:20px;height:3px;border-radius:2px;background:var(--brown);transition:transform .2s ease,opacity .2s ease}
@@ -112,7 +112,7 @@ p{margin:6px 0}
 .mobile-menu a{display:block;padding:13px 18px;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--brown);text-decoration:none;border-bottom:1px solid var(--border)}
 .mobile-menu a::before{content:"›";color:var(--purple);margin-right:10px;font-weight:900}
 .mobile-menu a:hover{background:var(--cream2);color:var(--purple)}
-/* Owner link — small, at the very bottom of the hamburger menu only */
+/* Owner link, small, at the very bottom of the hamburger menu only */
 .mobile-menu a.owner-link{font-size:13px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;color:var(--muted);border-top:2px solid var(--border);border-bottom:0;margin-top:6px;padding:11px 18px}
 .mobile-menu a.owner-link::before{content:""}
 @media(max-width:639px){
@@ -127,7 +127,7 @@ p{margin:6px 0}
   .mobile-menu{display:none!important}
 }
 
-/* Menu — compact rows, cream cards: name + veg dot + price left, food image right */
+/* Menu, compact rows, cream cards: name + veg dot + price left, food image right */
 .menu-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
 @media(min-width:640px){.menu-grid{grid-template-columns:1fr 1fr}}
 .menu-card{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
@@ -147,7 +147,7 @@ p{margin:6px 0}
 .veg-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--green);margin-right:6px;vertical-align:middle}
 .out{opacity:.55}
 
-/* Buttons — MNC-style pill system: one primary filled purple pill (.btn),
+/* Buttons, MNC-style pill system: one primary filled purple pill (.btn),
    secondary outlined cream pill (.btn.secondary), brown filled pill
    (.btn.brown). Consistent rounded pills, generous padding, clean type,
    subtle shadow, smooth hover lift. No blue anywhere. */
@@ -162,7 +162,7 @@ p{margin:6px 0}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.whatsapp{background:#25d366;color:#fff}
 
-/* Panels — cream paper cards */
+/* Panels, cream paper cards */
 .panel{background:var(--paper);border:1.5px solid var(--border);border-radius:18px;padding:16px;margin:20px 0;box-shadow:var(--shadow)}
 #view-site>section,#view-site>.panel,#view-site>.notice{margin-top:20px;margin-bottom:20px}
 #menuSection>h1{text-align:center;font-size:32px;margin-bottom:4px}
@@ -170,7 +170,7 @@ p{margin:6px 0}
 .order-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px;margin:12px 0}
 .order-card h3{margin:0 0 4px}
 
-/* Packages — ornate double frame with a purple price ribbon, as in the birthday image */
+/* Packages, ornate double frame with a purple price ribbon, as in the birthday image */
 .pkg-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
 @media(min-width:640px){.pkg-grid{grid-template-columns:repeat(3,1fr)}}
 .pkg{position:relative;background:var(--paper);border:2px solid var(--brown2);outline:1px solid var(--tan);outline-offset:5px;border-radius:8px;padding:22px 16px 16px;margin-top:14px}
@@ -199,7 +199,7 @@ th,td{border-bottom:1px solid var(--border);padding:8px;text-align:left;vertical
 .loyalty-panel{border-color:var(--purple);background:linear-gradient(180deg,#f3e8ff,var(--paper))}
 .loyalty-panel h2{color:var(--brown)}
 
-/* Footer — caramel/tan band with purple small-caps labels, as in the images */
+/* Footer, caramel/tan band with purple small-caps labels, as in the images */
 footer{background:linear-gradient(180deg,var(--tan),var(--tan2));color:#fdf6ec;margin-top:30px}
 .footer-inner{max-width:1024px;margin:0 auto;padding:24px 14px}
 footer h3{color:var(--purple);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
@@ -214,7 +214,7 @@ footer{border-top:4px solid var(--gold)}
 .footer-bottom p{font-size:13px;color:#f7ead6}
 
 /* ---------- Premium display / marketing polish ---------- */
-/* Large hero — cream paper with a faint paisley-like pattern, brown serif caps title */
+/* Large hero, cream paper with a faint paisley-like pattern, brown serif caps title */
 .hero{text-align:center;padding:36px 18px 34px;background-color:var(--paper);background-image:radial-gradient(circle at 18% 22%,rgba(109,63,160,.06) 0 90px,transparent 91px),radial-gradient(circle at 82% 30%,rgba(185,138,90,.10) 0 110px,transparent 111px),radial-gradient(circle at 50% 85%,rgba(109,63,160,.05) 0 120px,transparent 121px);border:1px solid var(--border);border-bottom:3px double var(--tan2);border-radius:0 0 28px 28px;margin:0 -14px 12px;box-shadow:var(--shadow)}
 .hero-logo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #1a1a1a;box-shadow:0 14px 34px rgba(91,58,41,.28);background:#fff}
 .hero h1{font-size:44px;line-height:1.05;letter-spacing:4px;text-transform:uppercase;margin:16px 0 6px;color:var(--brown)}
@@ -228,11 +228,11 @@ footer{border-top:4px solid var(--gold)}
 .section-title{font-size:32px;text-align:center;margin:34px 0 4px}
 .section-sub{text-align:center;margin-bottom:16px}
 
-/* Scroll-in animation — fast and light (~0.3s) */
+/* Scroll-in animation, fast and light (~0.3s) */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .3s ease,transform .3s ease}
 .reveal.visible{opacity:1;transform:none}
 
-/* Menu + page animations — all fast and subtle (~0.25-0.3s) */
+/* Menu + page animations, all fast and subtle (~0.25-0.3s) */
 @keyframes menuSlideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes linkFadeIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @keyframes heroFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -251,7 +251,7 @@ footer{border-top:4px solid var(--gold)}
 .chip{transition:background .15s ease,color .15s ease}
 .chip:hover{color:var(--purple)}
 
-/* Gallery showcase — compact cards */
+/* Gallery showcase, compact cards */
 .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 8px}
 @media(min-width:640px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
 .gallery-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
@@ -275,12 +275,19 @@ footer{border-top:4px solid var(--gold)}
 .combo-panel,.loyalty-panel{padding:22px}
 .combo-panel h2,.loyalty-panel h2{font-size:24px}
 
-/* Netlify contact form (Contact section) — inherits the theme's inputs/buttons.
+/* Netlify contact form (Contact section), inherits the theme's inputs/buttons.
    .hp-field hides the honeypot field off-screen (bots still see it in the DOM). */
 .contact-form{margin-top:8px}
 .hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;margin:0}
 
-/* Form containers — EXACTLY as in the design images: NO boxed card around
+/* Form messages, 5 Dec 2026: plain on-site success and error messages for
+   the Web3Forms contact, birthday and job forms. The visitor stays on the
+   cafe site instead of landing on a Web3Forms page. */
+.form-success{background:#eef6ee;border:2px solid var(--green);border-radius:12px;padding:16px 18px;margin-top:16px}
+.form-success h3{color:var(--green);margin:0 0 6px}
+.form-error{background:#fdf0ef;border:2px solid var(--red);border-radius:12px;padding:12px 16px;margin-top:16px;color:var(--red);font-weight:700}
+
+/* Form containers, EXACTLY as in the design images: NO boxed card around
    the form. The form sits directly on the cream paper; the fields
    themselves carry the style: cream inputs, thin brown borders, rounded
    12px corners, generous spacing, labels in dark brown serif above each
@@ -296,13 +303,13 @@ footer{border-top:4px solid var(--gold)}
 .form-card label.consent input{width:20px;height:20px;flex:0 0 auto;margin:2px 0 0;padding:0;accent-color:#6d3fa0}
 .form-card button[type="submit"]:hover{transform:translateY(-1px)}
 
-/* Verified ratings — Google 4.9/5 (199 reviews) only, checked live 19 Nov 2026. No other review site's rating is shown. */
+/* Verified ratings, Google 4.9/5 (199 reviews) only, checked live 19 Nov 2026. No other review site's rating is shown. */
 .rating-badge{display:inline-block;background:linear-gradient(135deg,var(--purple),var(--purple2));border:0;border-radius:999px;padding:8px 16px;font-size:18px;font-weight:900;color:#fff;margin:12px 0 0;box-shadow:0 8px 20px rgba(91,42,134,.3)}
 .rating-badge span{font-weight:700;color:#f7ead6;font-size:15px}
 .rating-big{font-size:32px;font-weight:900;color:var(--brown);margin:8px 0}
 .rating-big span{font-size:16px;font-weight:700;color:var(--muted)}
 
-/* Zomato / Swiggy order links — stacked white cards with logo chips, as in the hero image */
+/* Zomato / Swiggy order links, stacked white cards with logo chips, as in the hero image */
 .order-links{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;margin:14px 0 4px;font-weight:700;color:var(--brown)}
 .dl-btn{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:12px 20px;width:min(420px,100%);font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
 .dl-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(91,58,41,.2)}
@@ -310,10 +317,10 @@ footer{border-top:4px solid var(--gold)}
 .dl-btn.zomato .dl-chip{background:#e23744;font-size:12px;letter-spacing:-.5px}
 .dl-btn.swiggy .dl-chip{background:#fc8019;font-size:24px}
 
-/* Top Rated badge — based on the verified 4.9/5 Google rating (199 reviews), not a numbered #1 claim */
+/* Top Rated badge, based on the verified 4.9/5 Google rating (199 reviews), not a numbered #1 claim */
 .top-badge{display:inline-block;background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border-radius:999px;padding:10px 18px;font-size:17px;font-weight:900;letter-spacing:.3px;margin:14px 0 0;box-shadow:0 8px 20px rgba(91,42,134,.3)}
 
-/* ================= Animation everywhere — fast, smooth, professional (200-400ms) =================
+/* ================= Animation everywhere, fast, smooth, professional (200-400ms) =================
    Additions only: no colours, layout, content or functionality changed.
    Entrance animations use `backwards` fill where the element also has a
    hover transform, so hover still works after the entrance finishes. */
@@ -328,11 +335,11 @@ footer{border-top:4px solid var(--gold)}
 @keyframes hamburgerPulse{0%{box-shadow:0 6px 18px rgba(91,58,41,.28),0 0 0 0 rgba(109,63,160,.28)}70%{box-shadow:0 6px 18px rgba(91,58,41,.28),0 0 0 12px rgba(109,63,160,0)}100%{box-shadow:0 6px 18px rgba(91,58,41,.28),0 0 0 0 rgba(109,63,160,0)}}
 @keyframes badgeGlow{0%,100%{box-shadow:0 8px 20px rgba(109,63,160,.3)}50%{box-shadow:0 8px 26px rgba(109,63,160,.55)}}
 
-/* Hero entrance — logo pops, title slides up, badges pop, CTA buttons stagger in */
-.hero-logo{animation:heroLogoPop .4s ease both,heroFloat 5s ease-in-out .5s infinite}
+/* Hero entrance, logo pops, title slides up, badges pop, CTA buttons stagger in */
+.hero-logo{animation:heroLogoPop .4s ease both,heroFloat 1.2s ease-in-out .5s 1 both}
 .hero h1{animation:heroTitleIn .4s .08s ease backwards}
 .hero-tag{animation:heroFadeIn .35s .16s ease backwards}
-.top-badge{animation:badgePop .35s .24s ease backwards,badgeGlow 3s ease-in-out 1s infinite}
+.top-badge{animation:badgePop .35s .24s ease backwards}
 .rating-badge{animation:badgePop .35s .3s ease backwards}
 .hero .muted{animation:heroFadeIn .35s .34s ease backwards}
 .hero-cta .btn{animation:heroFadeIn .3s ease backwards}
@@ -355,9 +362,9 @@ header.scrolled .brand-name{font-size:19px}
 header.scrolled nav.tabs{padding:2px 14px 4px}
 .brand:hover img{transform:scale(1.06)}
 
-/* Floating hamburger pulses gently (mobile only, where it is fixed) */
+/* Hamburger: one short pulse on small screens, then it stops (was forever) */
 @media(max-width:639px){
-  .hamburger{animation:hamburgerPulse 2.4s ease-in-out infinite}
+  .hamburger{animation:hamburgerPulse 2.4s ease-in-out 1 both}
 }
 
 /* Section headings slide in when their panel becomes visible */
@@ -369,7 +376,7 @@ header.scrolled nav.tabs{padding:2px 14px 4px}
 .banner-nav button.active{animation:dotPop .25s ease}
 
 /* Staggered scroll-in: menu cards, gallery cards, packages, stats.
-   transition-delay only while entering — hover resets it to 0 so hovers stay instant. */
+   transition-delay only while entering, hover resets it to 0 so hovers stay instant. */
 .menu-grid .menu-card:nth-child(1),.gallery-grid .gallery-card:nth-child(1),.pkg-grid .pkg:nth-child(1),.stats .stat:nth-child(1){transition-delay:0ms}
 .menu-grid .menu-card:nth-child(2),.gallery-grid .gallery-card:nth-child(2),.pkg-grid .pkg:nth-child(2),.stats .stat:nth-child(2){transition-delay:60ms}
 .menu-grid .menu-card:nth-child(3),.gallery-grid .gallery-card:nth-child(3),.pkg-grid .pkg:nth-child(3),.stats .stat:nth-child(3){transition-delay:120ms}
@@ -430,10 +437,10 @@ footer.reveal.visible .footer-bottom{animation:fadeUp .35s .35s ease both}
 /* Visible-state overrides (must beat the entrance transforms above) */
 .pkg.reveal.visible,.gallery-card.reveal.visible,.stat.reveal.visible,.notice.reveal.visible{transform:none}
 
-/* Hover delay reset — same specificity as the stagger rules, later in file, so it wins */
+/* Hover delay reset, same specificity as the stagger rules, later in file, so it wins */
 .menu-grid .menu-card:hover,.gallery-grid .gallery-card:hover,.pkg-grid .pkg:hover,.stats .stat:hover{transition-delay:0s}
 
-/* ================= BIG, OBVIOUS animations — 19 Nov 2026 =================
+/* ================= BIG, OBVIOUS animations, 19 Nov 2026 =================
    The earlier animations were invisible to the user: 0.25-0.3s, 2-4px lifts,
    and a 1.5s safety timer in app.js that forced EVERY .reveal element
    visible before the user ever scrolled. These rules make every animation
@@ -451,7 +458,7 @@ footer.reveal.visible .footer-bottom{animation:fadeUp .35s .35s ease both}
 /* Page load: whole page fades in clearly */
 body{animation:pageFadeIn .8s ease both}
 
-/* Scroll-in: big, slow, visible — 0.7s and 40px of movement */
+/* Scroll-in: big, slow, visible, 0.7s and 40px of movement */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
 .reveal.visible{opacity:1;transform:none}
 /* Hovers stay snappy (0.35s) even though the entrance is slow (0.7s) */
@@ -471,20 +478,20 @@ footer.reveal{transform:translateY(36px)}
 .menu-grid .menu-card:nth-child(5),.gallery-grid .gallery-card:nth-child(5){transition-delay:360ms}
 .menu-grid .menu-card:nth-child(6),.gallery-grid .gallery-card:nth-child(6){transition-delay:450ms}
 .menu-grid .menu-card:nth-child(n+7){transition-delay:540ms}
-/* Hovers must never wait for the stagger delay — reset it last, so it wins */
+/* Hovers must never wait for the stagger delay, reset it last, so it wins */
 .menu-grid .menu-card:hover,.gallery-grid .gallery-card:hover,.pkg-grid .pkg:hover,.stats .stat:hover{transition-delay:0s}
 
 /* Section headings slide in clearly when their panel becomes visible */
 .section-title{animation:headingSlide .7s ease backwards}
 .reveal.visible h2,.reveal.visible .section-title{animation:headingSlide .7s ease both}
 
-/* Hero: big staggered entrance on load — logo pops, title slides up 34px,
+/* Hero: big staggered entrance on load, logo pops, title slides up 34px,
    badges pop, CTA buttons arrive one by one */
 .hero{animation:heroFadeIn .8s ease both}
-.hero-logo{animation:heroLogoBig .8s ease both,heroFloat 5s ease-in-out 1s infinite}
+.hero-logo{animation:heroLogoBig .8s ease both,heroFloat 1.2s ease-in-out .9s 1 both}
 .hero h1{animation:heroTitleBig .8s .15s ease backwards}
 .hero-tag{animation:heroFadeIn .7s .35s ease backwards}
-.top-badge{animation:badgeBig .7s .5s ease backwards,badgeGlow 3s ease-in-out 1.5s infinite}
+.top-badge{animation:badgeBig .7s .5s ease backwards}
 .rating-badge{animation:badgeBig .7s .65s ease backwards}
 .hero .muted{animation:heroFadeIn .7s .75s ease backwards}
 .hero-cta .btn{animation:heroFadeIn .6s ease backwards}
@@ -549,7 +556,7 @@ footer a:not(.btn):hover{transform:translateY(-2px) scale(1.05)}
   .reveal{transition-duration:.01ms!important}
 }
 
-/* 100% Pure Veg badge — Indian veg mark (green dot in a square), next to the
+/* 100% Pure Veg badge, Indian veg mark (green dot in a square), next to the
    4.9 star badge in the hero and in the footer / location section. */
 .veg-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:2.5px solid var(--green);border-radius:4px;background:#fff;flex:0 0 18px}
 .veg-mark::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
@@ -557,17 +564,17 @@ footer a:not(.btn):hover{transform:translateY(-2px) scale(1.05)}
 .pure-veg-badge.small{padding:6px 13px;font-size:14px;margin:6px 0}
 .hero .pure-veg-badge{animation:badgeBig .7s .58s ease backwards}
 
-/* ================= OWNER VIEW — production, NO animations =================
+/* ================= OWNER VIEW, production, NO animations =================
    The owner dashboard is a tool, not a showpiece: while the owner view is
    open (body.owner-mode, set by showView in app.js) EVERY animation and
    transition is switched off, and reveal elements are shown immediately
    instead of waiting for a scroll animation. The public site keeps all of
-   its animations — this rule only applies inside the owner view. */
+   its animations, this rule only applies inside the owner view. */
 body.owner-mode,body.owner-mode *,#view-owner,#view-owner *{animation:none!important;transition:none!important}
 body.owner-mode .reveal,#view-owner .reveal{opacity:1!important;transform:none!important}
 body.owner-mode .reveal.visible:hover{transition-duration:0s}
 
-/* Organised owner dashboard — clear numbered sections, same cream/brown design */
+/* Organised owner dashboard, clear numbered sections, same cream/brown design */
 .owner-section{background:var(--paper);border:1.5px solid var(--border);border-radius:18px;padding:18px;margin:22px 0;box-shadow:var(--shadow)}
 .owner-section>h2{margin-top:0;border-bottom:2px solid var(--tan);padding-bottom:10px}
 .owner-section>h3{margin-top:20px}
@@ -599,3 +606,19 @@ main .owner-nav a.owner-nav-view:visited{color:#fff}
 main .owner-nav a.owner-nav-logout{background:#fffdf8;border-color:var(--red);color:var(--red)}
 main .owner-nav a.owner-nav-logout:visited{color:var(--red)}
 main .owner-nav a.owner-nav-logout:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ================= Cookie consent banner, 5 Dec 2026 =================
+   Small fixed bar at the bottom of the page. Non-modal: the page stays
+   fully usable and scrolls normally while it is shown. Cream paper
+   background and brown text to match the site theme; Accept is the
+   filled purple pill, Decline is the outlined cream pill. */
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:3px double var(--tan2);box-shadow:0 -4px 18px rgba(91,58,41,.18);padding:12px 14px}
+.cookie-banner-inner{max-width:1024px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cookie-banner p{flex:1 1 280px;margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.cookie-banner a{color:var(--purple);font-weight:700}
+.cookie-banner-buttons{display:flex;gap:8px;flex:0 0 auto}
+.cookie-banner .btn{padding:10px 20px;min-height:44px;font-size:14px}
+.cookie-banner .btn.secondary{padding:10px 20px;min-height:44px;font-size:14px}
+@media(prefers-reduced-motion:reduce){
+  .cookie-banner{animation:none!important}
+}

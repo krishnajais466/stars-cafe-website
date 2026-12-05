@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Work With Us — Star's Cafe, Nalasopara East</title>
-<meta name="description" content="Work at Star's Cafe, Nalasopara East — apply for server, kitchen, barista, cashier and helper roles.">
-<link rel="icon" href="logo.jpg">
+<title>Work With Us, Star's Cafe, Nalasopara East</title>
+<meta name="description" content="Work at Star's Cafe, Nalasopara East, apply for server, kitchen, barista, cashier and helper roles.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,7 +38,7 @@
     </button>
   </div>
   <!-- Mobile hamburger menu (three-line menu bar): shown on phones only.
-       Owner access lives here, small at the bottom of the menu — no Owner
+       Owner access lives here, small at the bottom of the menu, no Owner
        button on the main page header or hero. -->
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
     <a href="index.html" onclick="closeMobileMenu()">Home</a>
@@ -69,7 +70,7 @@
       <!-- Web3Forms: plain HTML form (no JS submit). Submissions go to krishnajais4666@gmail.com. -->
       <form name="job" method="POST" action="https://api.web3forms.com/submit" class="contact-form form-card">
         <input type="hidden" name="access_key" value="593422f6-63c1-4d52-96c1-762cb108e32b">
-        <input type="hidden" name="subject" value="Star's Cafe — New job application">
+        <input type="hidden" name="subject" value="Star's Cafe, New job application">
         <input type="hidden" name="from_name" value="Star's Cafe Website">
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
         <div class="row">
@@ -94,6 +95,13 @@
         <p style="margin-top:14px"><button type="submit" class="btn block">Send job application</button></p>
         <p class="muted">We reply on WhatsApp or by phone. You can also call us on 9326222019.</p>
       </form>
+
+      <div class="form-success hidden" id="jobFormSuccess" role="status">
+        <h3>Thank you</h3>
+        <p>Thank you. Your job application was sent. We will get back to you if there is an opening.</p>
+        <p><button type="button" class="btn secondary" onclick="resetWeb3Form('job')">Send another message</button></p>
+      </div>
+      <p class="form-error hidden" id="jobFormError" role="alert">Sorry, your message could not be sent. Please try again, or call us on 9326222019.</p>
     </div>
     <p style="text-align:center;margin-top:22px"><a class="btn" href="index.html">Back to home &rarr;</a></p>
   </section>
@@ -104,8 +112,8 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h3>Star's Cafe</h3>
-        <p>A warm, cosy veg cafe in Nalasopara East — serving pizza, coffee, freakshakes and birthdays since 2022.</p>
-        <p><a href="https://www.instagram.com/stars_cafe_since2022" target="_blank" rel="noopener">Instagram — @stars_cafe_since2022</a></p>
+        <p>A warm, cosy veg cafe in Nalasopara East, serving pizza, coffee, freakshakes and birthdays since 2022.</p>
+        <p><a href="https://www.instagram.com/stars_cafe_since2022" target="_blank" rel="noopener">Instagram, @stars_cafe_since2022</a></p>
       </div>
       <div class="footer-col">
         <h3>Quick links</h3>
@@ -135,5 +143,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>
