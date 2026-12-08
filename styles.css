@@ -622,3 +622,31 @@ main .owner-nav a.owner-nav-logout:hover{background:var(--red);border-color:var(
 @media(prefers-reduced-motion:reduce){
   .cookie-banner{animation:none!important}
 }
+
+/* ================= Step contact form + floating Contact button, 8 Dec 2026 =================
+   One question at a time: progress bar, one-tap choices, WhatsApp number last,
+   answers open on WhatsApp. Gentle fade only; none when reduced motion is on. */
+.step-progress{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.step-progress-fill{height:100%;background:var(--purple);border-radius:999px;transition:width .25s ease}
+.step-count{font-size:14px;color:var(--muted);margin:0 0 4px}
+.step-panel{display:none}
+.step-panel.active{display:block;animation:stepIn .25s ease}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step-choices{display:grid;gap:10px;margin:8px 0 14px}
+.step-choice{display:block;width:100%;text-align:left;background:#fffdf8;border:1.5px solid var(--tan);border-radius:12px;padding:14px 16px;font-size:16px;font-weight:700;color:var(--brown);cursor:pointer;font-family:inherit}
+.step-choice:hover{border-color:var(--purple)}
+.step-choice.selected{border-color:var(--purple);background:#f3e8ff}
+.step-back{background:none;border:0;color:var(--purple);font-weight:700;font-size:14px;padding:10px 0;cursor:pointer;font-family:inherit}
+.step-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.step-consent{font-size:14px;color:var(--muted);margin:14px 0 0}
+/* Floating Contact button: small pill, bottom right, links to contact.html.
+   While the cookie banner is showing it sits above the banner so it never
+   covers the Accept / Decline buttons. */
+.contact-fab{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 20px rgba(91,42,134,.35)}
+.contact-fab:visited{color:#fff}
+.contact-fab:hover{transform:translateY(-1px);color:#fff}
+body:has(.cookie-banner) .contact-fab{bottom:180px}
+@media(prefers-reduced-motion:reduce){
+  .step-panel.active{animation:none}
+  .step-progress-fill{transition:none}
+}
