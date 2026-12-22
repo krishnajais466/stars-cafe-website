@@ -112,7 +112,7 @@ var DEFAULT_MENU = [
 var DEFAULT_BANNERS = [
   {id:'b1', title:'Birthday bookings are open!', text:'Celebrate at Star\u2019s Cafe, packages from \u20B91,499. Enquire on WhatsApp in one tap.', kind:'birthday', enabled:true},
   {id:'b2', title:'Pizza\u2019s Combo, four pizzas at \u20B9499', text:'Paneer, Onion, Capsicum and Corn pizza in one combo, ask at the counter.', kind:'offer', enabled:true},
-  {id:'b3', title:'Open 9am \u2013 11pm, every day', text:'Veg cafe, dine-in, takeout, delivery & outdoor seating. \u20B9350 for two.', kind:'offer', enabled:true}
+  {id:'b3', title:'Open 11am \u2013 11pm, every day', text:'Veg cafe, dine-in, takeout, delivery & outdoor seating. \u20B9350 for two.', kind:'offer', enabled:true}
 ];
 var DEFAULT_PKGS = [
   {id:'p1', name:'Basic', price:1499, features:['2 hours, up to 10 guests','Birthday decoration (basic)','1 cake (500g)','Tea / coffee for guests'], featured:false},
@@ -238,7 +238,7 @@ var session = load(LS.session, null); /* 'owner' | null */
    category, but it stays first in this list. */
 var categoryOrder = null;
 /* Contact details, owner-editable in Settings, shown on the homepage. */
-var DEFAULT_CONTACT = { phone:'9326222019', email:'starscafe424@gmail.com', address:'B-01, Laxmi Dhule Complex, near Achole Talav Gate No. 2, Nalasopara East, Palghar 401209', hours:'Open 9am–11pm, every day', forTwo:'₹350 for two' };
+var DEFAULT_CONTACT = { phone:'9326222019', email:'starscafe424@gmail.com', address:'B-01, Laxmi Dhule Complex, near Achole Talav Gate No. 2, Nalasopara East, Palghar 401209', hours:'Open 11am–11pm, every day', forTwo:'₹350 for two' };
 /* Contact version 1 = email corrected to starscafe424@gmail.com (19 Nov 2026).
    Browsers holding the old contact (starscafe466) get the corrected one. */
 var CONTACT_VERSION = 1;
