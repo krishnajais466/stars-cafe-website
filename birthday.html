@@ -1,164 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Bookings, Star's Cafe, Nalasopara East</title>
-<meta name="description" content="Celebrate your birthday at Star's Cafe, Nalasopara East, birthday packages, date and time slots, enquire on WhatsApp or by form.">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/jpeg" href="logo.jpg">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-<header>
-  <div class="header-inner">
-    <a class="brand" href="index.html" aria-label="Star's Cafe home">
-      <img src="logo.jpg" alt="Star's Cafe logo" onerror="this.style.display='none';var f=document.getElementById('logoFallback');if(f)f.style.display='block'">
-      <span id="logoFallback" style="display:none">
-      <svg viewBox="0 0 120 120" role="img" aria-label="Star's Cafe logo">
-        <circle cx="60" cy="60" r="56" fill="#fff" stroke="#1a1a1a" stroke-width="6"/>
-        <circle cx="60" cy="52" r="30" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>
-        <path d="M42 34 L78 34 L72 46 L48 46 Z" fill="#1a1a1a"/>
-        <circle cx="60" cy="40" r="4" fill="#1a1a1a"/>
-        <path d="M60 48 L62 53 L67 53 L63 56 L65 61 L60 58 L55 61 L57 56 L53 53 L58 53 Z" fill="#5b2a86"/>
-        <path d="M60 66 L62 71 L67 71 L63 74 L65 79 L60 76 L55 79 L57 74 L53 71 L58 71 Z" fill="#7d3cba"/>
-        <path d="M40 52 L52 92 L58 92 L48 54 Z" fill="#3a3a3a"/>
-        <path d="M80 52 L68 92 L62 92 L72 54 Z" fill="#3a3a3a"/>
-        <text x="60" y="108" text-anchor="middle" font-size="11" font-weight="900" fill="#5b2a86" font-family="Arial,sans-serif">STAR'S CAFE</text>
-      </svg>
-      </span>
-      <span>
-        <span class="brand-name">STAR'S CAFE</span><br>
-        <span class="brand-sub">Since 2022 &middot; Veg &middot; Nalasopara East</span>
-      </span>
-    </a>
-    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMobileMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <!-- Mobile hamburger menu (three-line menu bar): shown on phones only.
-       Owner access lives here, small at the bottom of the menu, no Owner
-       button on the main page header or hero. -->
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
-    <a href="index.html" onclick="closeMobileMenu()">Home</a>
-    <a href="menu.html">Menu</a>
-    <a href="index.html#gallerySection">Gallery</a>
-    <a href="birthday.html">Birthday Bookings</a>
-    <a href="index.html#bannerArea">Offers</a>
-    <a href="job.html">Jobs</a>
-    <a href="index.html#locationPanel">Location</a>
-    <a href="contact.html">Contact</a>
-    <a href="https://www.instagram.com/stars_cafe_since2022" target="_blank" rel="noopener" onclick="closeMobileMenu()">Instagram</a>
-    <a class="owner-link" href="index.html#owner">Owner</a>
-  </nav>
-  <nav class="tabs" aria-label="Sections">
-    <a href="menu.html">Menu</a>
-    <a href="birthday.html">Birthdays</a>
-    <a href="index.html#gallerySection">Gallery</a>
-    <a href="job.html">Jobs</a>
-    <a href="index.html#locationPanel">Visit Us</a>
-  </nav>
-</header>
-
-<main>
-  <section aria-label="Birthday bookings">
-    <h1 class="section-title">Birthday Bookings</h1>
-    <p class="muted section-sub">Celebrate your birthday at Star's Cafe, pick a package, date and time.</p>
-    <div class="panel" id="birthdayPanel">
-      <h2>Birthday bookings</h2>
-      <p>Celebrate your birthday at Star's Cafe. Pick a package, date and time, send the enquiry straight to the cafe on WhatsApp and we will confirm your booking.</p>
-      <p class="notice"><b>Who can book:</b> Bookings must be made by a parent or guardian, or by someone 18 or older. Bookings for children under 18 need a parent or guardian to book.</p>
-      <div class="pkg-grid" id="packageGrid"></div>
-      <h3>Enquire about a birthday</h3>
-      <div class="row">
-        <div><label for="bkPackage">Package</label><select id="bkPackage"></select></div>
-        <div><label for="bkDate">Date</label><input id="bkDate" type="date"></div>
-        <div><label for="bkTime">Time slot</label><select id="bkTime"></select></div>
-      </div>
-      <div class="row">
-        <div><label for="bkName">Your name</label><input id="bkName" type="text" placeholder="Your name"></div>
-        <div><label for="bkPhone">Phone</label><input id="bkPhone" type="tel" placeholder="Your phone number"></div>
-        <div><label for="bkGuests">Guests</label><input id="bkGuests" type="number" min="1" placeholder="e.g. 15"></div>
-      </div>
-      <label for="bkNote">Note (cake, decoration, anything else)</label>
-      <textarea id="bkNote" rows="2" placeholder="Anything we should know?"></textarea>
-      <p style="margin-top:14px"><button class="btn whatsapp block" onclick="bookBirthdayWhatsApp()">Enquire on WhatsApp</button></p>
-      <p class="muted">Opens WhatsApp to the cafe (9326222019) with package, date, time slot, name, phone, guests and note prefilled.</p>
-      <h3>Or send a birthday enquiry form</h3>
-      <p class="muted">Fill this in and the cafe will get back to you by phone or WhatsApp.</p>
-      <!-- Web3Forms: plain HTML form (no JS submit). Submissions go to krishnajais4666@gmail.com. -->
-      <form name="birthday" method="POST" action="https://api.web3forms.com/submit" class="contact-form form-card">
-        <input type="hidden" name="access_key" value="4d40faf6-1b77-4546-a067-fc1cd3ce43fb">
-        <input type="hidden" name="subject" value="Star's Cafe, New birthday enquiry">
-        <input type="hidden" name="from_name" value="Star's Cafe Website">
-        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-        <div class="row">
-          <div><label for="bfName">Your name *</label><input id="bfName" name="name" type="text" placeholder="Your name" required></div>
-          <div><label for="bfPhone">Phone *</label><input id="bfPhone" name="phone" type="tel" placeholder="Your phone number" required></div>
-        </div>
-        <div class="row">
-          <div><label for="bfDate">Date *</label><input id="bfDate" name="date" type="date" required></div>
-          <div><label for="bfTime">Time slot *</label><select id="bfTime" name="time-slot" required></select></div>
-        </div>
-        <div class="row">
-          <div><label for="bfPackage">Package *</label><select id="bfPackage" name="package" required></select></div>
-          <div><label for="bfGuests">Guests</label><input id="bfGuests" name="guests" type="number" min="1" placeholder="e.g. 15"></div>
-        </div>
-        <label for="bfMessage">Message</label>
-        <textarea id="bfMessage" name="message" rows="3" placeholder="Cake, decoration, theme, anything we should know?"></textarea>
-        <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree to Star's Cafe using my details to reply to this birthday enquiry. See our <a href="privacy.html">Privacy Policy</a>.</label>
-        <p style="margin-top:14px"><button type="submit" class="btn block">Send birthday enquiry</button></p>
-      </form>
-
-      <div class="form-success hidden" id="birthdayFormSuccess" role="status">
-        <h3>Thank you</h3>
-        <p>Thank you. Your birthday enquiry was sent. We will confirm it by phone or WhatsApp.</p>
-        <p><button type="button" class="btn secondary" onclick="resetWeb3Form('birthday')">Send another message</button></p>
-      </div>
-      <p class="form-error hidden" id="birthdayFormError" role="alert">Sorry, your message could not be sent. Please try again, or call us on 9326222019.</p>
-    </div>
-    <p style="text-align:center;margin-top:22px"><a class="btn" href="index.html">Back to home &rarr;</a></p>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h3>Star's Cafe</h3>
-        <p>A warm, cosy veg cafe in Nalasopara East, serving pizza, coffee, freakshakes and birthdays since 2022.</p>
-        <p><a href="https://www.instagram.com/stars_cafe_since2022" target="_blank" rel="noopener">Instagram, @stars_cafe_since2022</a></p>
-      </div>
-      <div class="footer-col">
-        <h3>Quick links</h3>
-        <p><a href="menu.html">Menu</a></p>
-        <p><a href="index.html#gallerySection">Gallery</a></p>
-        <p><a href="birthday.html">Birthday bookings</a></p>
-        <p><a href="job.html">Work with us</a></p>
-        <p><a href="contact.html">Contact Us</a></p>
-        <p><a href="privacy.html">Privacy Policy</a></p>
-        <p><a href="terms.html">Terms and Conditions</a></p>
-        <p><a href="https://share.google/OY9cJPErdoLdT4YHh" target="_blank" rel="noopener">Write a Review on Google</a></p>
-      </div>
-      <div class="footer-col">
-        <h3>Contact</h3>
-        <p>B-01, Laxmi Dhule Complex, near Achole Talav Gate No. 2, Nalasopara East, Palghar 401209</p>
-        <p>Phone: <a href="tel:+919326222019">9326222019</a></p>
-        <p>Email: <a href="mailto:starscafe424@gmail.com">starscafe424@gmail.com</a></p>
-        <p>Open 11am&ndash;11pm, every day</p>
-        <p class="pure-veg-badge small"><span class="veg-mark" aria-hidden="true"></span>100% Pure Veg</p>
-        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Star%27s+Cafe+Nalasopara+East" target="_blank" rel="noopener">Get Directions</a></p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Star's Cafe, Nalasopara East. All rights reserved. &middot; Veg cafe &middot; ₹350 for two &middot; Dine-in &middot; Takeout &middot; Delivery &middot; Outdoor seating &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
-    </div>
-  </div>
-</footer>
-
-<a class="contact-fab" href="contact.html">Contact us</a>
-<script src="app.js"></script>
-<script src="cookie-banner.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Parties - Star's Cafe</title><meta name="description" content="Birthday parties at Star's Cafe, Nalasopara East. Packages from ₹1,499."><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6efe3;color:#191713}
+.topbar{position:sticky;top:0;background:#f6efe3;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:2px solid #191713;z-index:5}
+.brand{font-family:Georgia,serif;font-size:22px;font-weight:800;color:#191713;text-decoration:none}
+.btn{display:inline-block;background:#e8b93e;color:#191713;border:2px solid #191713;padding:12px 22px;font-weight:800;text-decoration:none;box-shadow:5px 5px 0 #191713;transition:.18s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #191713}.btn:active{transform:translate(5px,5px) scale(.97);box-shadow:none}
+section{padding:40px 20px}.inner{max-width:860px;margin:auto}h1{font-family:Georgia,serif;font-size:42px}
+.card{background:#fff8ec;border:2px solid #191713;border-radius:22px;padding:24px;box-shadow:6px 6px 0 #191713;margin:16px 0}
+input,select,textarea{width:100%;padding:13px;border:2px solid #191713;border-radius:12px;margin:6px 0 16px;font-family:inherit;font-size:16px;background:#fff}
+label{font-weight:800}.reveal{opacity:0;transform:translateY(24px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}footer{background:#123c33;color:#f6efe3;padding:30px 20px;text-align:center}
+footer a{color:#e8b93e}</style></head><body>
+<div class="topbar"><a class="brand" href="index.html">STAR'S CAFE</a><a class="btn" href="index.html">HOME</a></div>
+<section><div class="inner"><h1 class="reveal">Birthday parties</h1>
+<div class="card reveal"><p>We take birthday party orders. Celebrate your special day with us, packages from ₹1,499.</p>
+<p><a class="btn" href="birthday-packages.html">VIEW BIRTHDAY PACKAGES</a></p></div></div></section>
+<footer><p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms and Conditions</a></p><p>© 2026 Star's Cafe, Nalasopara East · Open 11am to 11pm</p></footer>
+<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});</script></body></html>
