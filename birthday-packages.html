@@ -17,4 +17,13 @@ section{padding:40px 20px}.inner{max-width:980px;margin:auto}h1{font-family:Geor
 <div class="card"><h2>Premium</h2><p class="price">₹2,999</p><p>3 hours, up to 20 guests<br>Full decoration + balloons<br>1 cake (1kg)<br>Snacks + mocktails for guests<br>Photo corner</p><br><a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Premium%20birthday%20package%20%E2%82%B92%2C999">BOOK PREMIUM</a></div>
 <div class="card"><h2>Deluxe</h2><p class="price">₹4,999</p><p>4 hours, up to 30 guests<br>Premium decoration + theme<br>1 cake (2kg)<br>Full snacks + shakes<br>Dedicated host + photography</p><br><a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Deluxe%20birthday%20package%20%E2%82%B94%2C999">BOOK DELUXE</a></div>
 </div><br><p>Food orders during a birthday booking are charged separately, unless included in your package. Extra guests beyond the package limit may be charged.</p>
-</div></section></body></html>
+</div></section>
+<div id="cookiebar" style="display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:99;background:#123c33;color:#f6efe3;border:2px solid #191713;box-shadow:6px 6px 0 #191713;padding:16px;border-radius:16px">
+<p style="margin:0 0 12px">We use cookies to improve your visit. By tapping Accept, you agree to our <a style="color:#e8b93e" href="privacy.html">Privacy Policy</a>.</p>
+<button class="btn" onclick="acceptCookies()">ACCEPT COOKIES</button>
+</div>
+<script>
+if(!localStorage.getItem('cookiesAccepted')){document.getElementById('cookiebar').style.display='block';}
+function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.getElementById('cookiebar').style.display='none';}
+</script>
+</body></html>

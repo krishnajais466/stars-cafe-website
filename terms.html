@@ -8,4 +8,13 @@
 <p><b>Refund:</b> If we cancel your booking, any advance paid is refunded in full.</p>
 <p><b>Delivery:</b> Delivery is available only where we confirm on call or WhatsApp.</p>
 <p><b>Grievance contact:</b> Call or WhatsApp <a href="tel:+919326222019">93262 22019</a>.</p>
-<p><a href="index.html">Back to home</a></p></body></html>
+<p><a href="index.html">Back to home</a></p>
+<div id="cookiebar" style="display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:99;background:#123c33;color:#f6efe3;border:2px solid #191713;box-shadow:6px 6px 0 #191713;padding:16px;border-radius:16px">
+<p style="margin:0 0 12px">We use cookies to improve your visit. By tapping Accept, you agree to our <a style="color:#e8b93e" href="privacy.html">Privacy Policy</a>.</p>
+<button class="btn" onclick="acceptCookies()">ACCEPT COOKIES</button>
+</div>
+<script>
+if(!localStorage.getItem('cookiesAccepted')){document.getElementById('cookiebar').style.display='block';}
+function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.getElementById('cookiebar').style.display='none';}
+</script>
+</body></html>

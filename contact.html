@@ -25,4 +25,13 @@ if(!n||p.length<10||!m){alert('Please fill name, 10 digit number and message.');
 window.open('https://wa.me/919326222019?text='+encodeURIComponent("Hello Star's Cafe, I am "+n+" ("+p+"). "+m),'_blank');}</script></div></section>
 <footer><p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms and Conditions</a></p><p>© 2026 Star's Cafe, Nalasopara East · Open 11am to 11pm</p></footer>
 <script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
-document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});</script></body></html>
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});</script>
+<div id="cookiebar" style="display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:99;background:#123c33;color:#f6efe3;border:2px solid #191713;box-shadow:6px 6px 0 #191713;padding:16px;border-radius:16px">
+<p style="margin:0 0 12px">We use cookies to improve your visit. By tapping Accept, you agree to our <a style="color:#e8b93e" href="privacy.html">Privacy Policy</a>.</p>
+<button class="btn" onclick="acceptCookies()">ACCEPT COOKIES</button>
+</div>
+<script>
+if(!localStorage.getItem('cookiesAccepted')){document.getElementById('cookiebar').style.display='block';}
+function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.getElementById('cookiebar').style.display='none';}
+</script>
+</body></html>
