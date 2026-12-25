@@ -17,4 +17,5 @@
 if(!localStorage.getItem('cookiesAccepted')){document.getElementById('cookiebar').style.display='block';}
 function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.getElementById('cookiebar').style.display='none';}
 </script>
+<script>/*revealFallback*/setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<window.innerHeight)e.classList.add('in');});},400);</script>
 </body></html>
