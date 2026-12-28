@@ -58,6 +58,19 @@ h2{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin-bottom:8px}
 .card ul{list-style:none;margin-bottom:22px}
 .card li{padding:8px 0;border-top:1px solid rgba(25,23,19,.18);font-size:14.5px}
 .card.mid li{border-top-color:rgba(246,239,227,.25)}
+.card.deluxe{background:radial-gradient(120% 90% at 50% 0%,#3a2c10 0%,#171207 46%,#0c0a06 100%);color:#f6e7c1;border:2px solid #c9a227;box-shadow:7px 7px 0 #191713,0 0 0 1px rgba(232,185,62,.35),0 18px 38px rgba(154,122,36,.28);overflow:hidden;isolation:isolate}
+.card.deluxe::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,226,138,.16) 46%,rgba(255,244,196,.30) 50%,rgba(255,226,138,.16) 54%,transparent 68%);transform:translateX(-130%);animation:deluxeShine 4.8s ease-in-out infinite;pointer-events:none;z-index:1}
+.card.deluxe>*{position:relative;z-index:2}
+@keyframes deluxeShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.card.deluxe::before{animation:none;display:none}}
+.card.deluxe .tag{background:linear-gradient(135deg,#f3d27a,#c9a227 55%,#e8b93e);border-color:#f3d27a;color:#171207;letter-spacing:.14em}
+.card.deluxe h3{color:#f3d27a;letter-spacing:.02em}
+.card.deluxe .price{background:linear-gradient(100deg,#b8860b,#f6dd8f 38%,#fff3c4 50%,#e8b93e 62%,#9a7a24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card.deluxe .previewprice{color:#d8c58f;opacity:1}
+.card.deluxe li{border-top-color:rgba(232,185,62,.28)}
+.card.deluxe .pkg-note{background:rgba(232,185,62,.12);border-color:rgba(232,185,62,.65);color:#f6e7c1}
+.card.deluxe .btn{background:linear-gradient(135deg,#f3d27a,#e8b93e 55%,#c9a227);border-color:#f3d27a;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
+.card.deluxe .terms-btn{background:transparent;color:#f3d27a;border-color:rgba(232,185,62,.8);box-shadow:4px 4px 0 rgba(0,0,0,.85)}
 .card .btn{width:100%}
 .note{background:#fff8ec;border:2px dashed #191713;border-radius:16px;padding:16px 18px;font-size:14px;margin-top:26px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -170,7 +183,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{font-family:Georgia,serif;
    <ul><li>3 hours</li><li>Cake included</li><li>Slightly heavy decoration with your photos (inside the cafe)</li><li>₹500 per person, full unlimited</li><li>AC optional, if you want</li><li>Live music optional</li></ul><p class="pkg-note"><b>Note:</b> We can also arrange other food, other than the menu items. Please order at least 24 hours before. Orders before 24 hours only will be considered.</p>
    <button class="btn" type="button" onclick="openBook('Premium','₹2,499')">BOOK PREMIUM</button><button class="terms-btn" type="button" onclick="document.getElementById('termsDialog').showModal()">READ TERMS AND CONDITIONS</button></article>
 
-  <article class="card"><span class="tag">DELUXE</span><h3>Deluxe</h3>
+  <article class="card deluxe"><span class="tag">DELUXE · MOST PREMIUM</span><h3>Deluxe</h3>
    <div class="price">₹4,999</div><div class="previewprice">Confirm on WhatsApp</div>
    <ul><li>4 hours, for a big crowd</li><li>Most beautiful decoration, inside the cafe and outside area also covered</li><li>Cake included</li><li>Party popper</li><li>₹500 per person, unlimited food</li><li>Live music</li><li>AC optional, if you want</li></ul><p class="pkg-note"><b>Note:</b> We can also arrange other food, other than the menu items. Please order at least 24 hours before. Orders before 24 hours only will be considered.</p>
    <button class="btn" type="button" onclick="openBook('Deluxe','₹4,999')">BOOK DELUXE</button><button class="terms-btn" type="button" onclick="document.getElementById('termsDialog').showModal()">READ TERMS AND CONDITIONS</button></article>
