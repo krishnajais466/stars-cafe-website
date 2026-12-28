@@ -273,7 +273,7 @@ setTimeout(function(){var h=document.getElementById('helper'); if(h) h.style.dis
 var book={pkg:'',price:'',step:0,ans:{}};
 var bookSteps=[
  {key:'date',q:'What date is the party?',hint:'Pick a date, then tap Next. No date, no cake.',type:'date'},
- {key:'time',q:'What time should we start?',hint:'Pick one time.',type:'choice',opts:['12pm','2pm','4pm','6pm','7pm','8pm']},
+ {key:'time',q:'What time should we start?',hint:'Choose your own time between 11:00 AM and 11:00 PM, our cafe timing.',type:'time'},
  {key:'people',q:'How many people are coming?',hint:'Choose a number from 1 to 30. A rough number is fine.',type:'people'},
  {key:'decoration',q:'How should the decoration look?',hint:'Pick one. We will handle the drama.',type:'choice',opts:['Basic decoration (inside the cafe)','Slightly heavy, with your photos','Most beautiful, inside + outside','No decoration']},
  {key:'cake',q:'Want a cake?',hint:'Pick one.',type:'choice',opts:['Yes, cake included','Yes, we will bring our own cake','No cake']},
@@ -295,10 +295,12 @@ function renderBook(){
  if(st.type==='people'){h+='<div class="people-grid">'+Array.from({length:30},function(_,i){var n=i+1;return '<button class="choice" type="button" aria-label="'+n+' people" onclick="pickBook(\'people\',\''+n+(n===1?' person':' people')+'\')">'+n+'</button>'}).join('')+'</div>';}
  else if(st.type==='choice'){h+='<div class="choices">'+st.opts.map(function(o){return '<button class="choice" type="button" onclick="pickBook(\''+st.key+'\',this.textContent)">'+o+'</button>'}).join('')+'</div>';}
  else if(st.type==='date'){h+='<input class="book-input" id="bookDate" type="date"><div class="book-actions">'+backBtn()+'<button class="btn" type="button" onclick="nextDate()">NEXT</button></div>';}
+ else if(st.type==='time'){h+='<input class="book-input" id="bookTime" type="time" min="11:00" max="23:00" step="900" aria-label="Party start time, between 11 AM and 11 PM"><div class="book-actions">'+backBtn()+'<button class="btn" type="button" onclick="nextTime()">NEXT</button></div>';}
  else{h+='<input class="book-input" id="bookName" type="text" placeholder="Your name" autocomplete="name"><input class="book-input" id="bookPhone" type="tel" placeholder="WhatsApp number" autocomplete="tel"><div class="book-actions">'+backBtn()+'<button class="btn" type="button" onclick="nextContact()">SEE SUMMARY</button></div>';}
  if((st.type==='choice'||st.type==='people')&&i>0)h+='<div class="book-actions">'+backBtn()+'</div>';
  b.innerHTML=h;
  if(st.type==='date'){var d=document.getElementById('bookDate');d.min=new Date().toISOString().split('T')[0];if(book.ans.date)d.value=book.ans.dateRaw||'';}
+ if(st.type==='time'&&book.ans.timeRaw){document.getElementById('bookTime').value=book.ans.timeRaw;}
 }
 function backBtn(){return book.step>0?'<button class="book-back" type="button" onclick="book.step--;renderBook()">BACK</button>':'';}
 function bookError(m){var e=document.getElementById('bookErr');e.textContent=m;e.style.display='block';}
@@ -306,6 +308,12 @@ function pickBook(k,v){book.ans[k]=v.trim();book.step++;renderBook();}
 function nextDate(){var v=document.getElementById('bookDate').value;
  if(!v){bookError('Please select a date first.');return;}
  book.ans.dateRaw=v;book.ans.date=new Date(v+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ book.step++;renderBook();}
+function nextTime(){var v=document.getElementById('bookTime').value;
+ if(!v){bookError('Please choose a time first.');return;}
+ var p=v.split(':'),mins=(+p[0])*60+(+p[1]);
+ if(mins<660||mins>1380){bookError('Please choose a time between 11:00 AM and 11:00 PM only.');return;}
+ book.ans.timeRaw=v;book.ans.time=new Date('2000-01-01T'+v+':00').toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase();
  book.step++;renderBook();}
 function nextContact(){var n=document.getElementById('bookName').value.trim(),ph=document.getElementById('bookPhone').value.trim();
  if(!n){bookError('Please write your name.');return;}
