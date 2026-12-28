@@ -107,7 +107,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{font-family:Georgia,serif;
 .book-step{font-size:12px;font-weight:800;letter-spacing:.06em;color:#4a4438;text-transform:uppercase}
 .book-q{font-family:Georgia,serif;font-size:26px;line-height:1.2;margin:14px 0 6px}
 .book-hint{font-size:14px;color:#4a4438;margin-bottom:16px}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.people-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.people-grid .choice{text-align:center;padding:12px 4px}@media(max-width:480px){.people-grid{grid-template-columns:repeat(5,1fr)}}
 .choice{background:#fff;border:2px solid #191713;border-radius:14px;padding:14px 12px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;box-shadow:3px 3px 0 #191713;transition:transform .12s ease,box-shadow .12s ease}
 .choice:hover,.choice:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191713;background:#e8b93e}
 .choice small{display:block;font-weight:600;color:#4a4438;margin-top:3px}
@@ -141,7 +141,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{font-family:Georgia,serif;
 <section style="padding-bottom:0"><div class="wrap"><div class="suggester" id="suggester">
 <h3>Birthday Package Suggester</h3><p>Answer 4 quick things, we will suggest the best package for you.</p>
 <div class="row">
-<select id="sg-people" aria-label="How many people"><option value="">How many people?</option><option value="small">Up to 10 people</option><option value="mid">11 to 20 people</option><option value="big">More than 20 / big crowd</option></select>
+<select id="sg-people" aria-label="How many people"><option value="">How many people? (1 to 30)</option><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option><option value="11">11 people</option><option value="12">12 people</option><option value="13">13 people</option><option value="14">14 people</option><option value="15">15 people</option><option value="16">16 people</option><option value="17">17 people</option><option value="18">18 people</option><option value="19">19 people</option><option value="20">20 people</option><option value="21">21 people</option><option value="22">22 people</option><option value="23">23 people</option><option value="24">24 people</option><option value="25">25 people</option><option value="26">26 people</option><option value="27">27 people</option><option value="28">28 people</option><option value="29">29 people</option><option value="30">30 people</option></select>
 <input id="sg-date" type="date" aria-label="Party date">
 <select id="sg-deco" aria-label="Decoration"><option value="">Decoration?</option><option value="basic">Basic decoration</option><option value="photos">Heavy decoration with photos</option><option value="best">Most beautiful, inside + outside</option></select>
 <select id="sg-cake" aria-label="Cake"><option value="">Want a cake?</option><option value="yes">Yes, cake</option><option value="no">No cake</option></select>
@@ -214,7 +214,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{font-family:Georgia,serif;
 
 <div id="helper" role="dialog" aria-label="Birthday helper"><button class="close" type="button" aria-label="Close" onclick="document.getElementById('helper').style.display='none'">×</button>
 <h3>Birthday helper</h3><p>Tell us a little, we will suggest the best package for you.</p>
-<select id="hp-people"><option value="">How many people are there?</option><option value="small">Up to 10 people</option><option value="mid">11 to 20 people</option><option value="big">More than 20 / big crowd</option></select>
+<select id="hp-people" aria-label="How many people"><option value="">How many people are there? (1 to 30)</option><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option><option value="11">11 people</option><option value="12">12 people</option><option value="13">13 people</option><option value="14">14 people</option><option value="15">15 people</option><option value="16">16 people</option><option value="17">17 people</option><option value="18">18 people</option><option value="19">19 people</option><option value="20">20 people</option><option value="21">21 people</option><option value="22">22 people</option><option value="23">23 people</option><option value="24">24 people</option><option value="25">25 people</option><option value="26">26 people</option><option value="27">27 people</option><option value="28">28 people</option><option value="29">29 people</option><option value="30">30 people</option></select>
 <input id="hp-date" type="date" aria-label="Party date">
 <select id="hp-deco"><option value="">What decoration do you want?</option><option value="basic">Basic decoration</option><option value="photos">Heavy decoration with photos</option><option value="best">Most beautiful, inside + outside</option></select>
 <select id="hp-cake"><option value="">Do you want cake?</option><option value="yes">Yes, cake</option><option value="no">No cake</option></select>
@@ -225,8 +225,8 @@ function suggestPkg(p){
  var people=document.getElementById(p+'-people').value, date=document.getElementById(p+'-date').value,
  deco=document.getElementById(p+'-deco').value, cake=document.getElementById(p+'-cake').value, r=document.getElementById(p+'-result');
  var pkg='Basic',price='₹1,499';
- if(people==='big'||deco==='best'){pkg='Deluxe';price='₹4,999';}
- else if(people==='mid'||deco==='photos'||cake==='yes'&&deco!=='basic'){pkg='Premium';price='₹2,499';}
+ if(parseInt(people,10)>20||deco==='best'){pkg='Deluxe';price='₹4,999';}
+ else if((parseInt(people,10)>=11&&parseInt(people,10)<=20)||deco==='photos'||cake==='yes'&&deco!=='basic'){pkg='Premium';price='₹2,499';}
  var msg='Hello Star\'s Cafe, I want the '+pkg+' birthday package '+price+(date?'. Date: '+date:'')+(people?'. People: '+document.getElementById(p+'-people').selectedOptions[0].text:'');
  r.style.display='block';
  r.innerHTML='Best for you: <b>'+pkg+' '+price+'</b>'+(date?' for '+date:'')+'.<br><a target="_blank" href="https://wa.me/919326222019?text='+encodeURIComponent(msg)+'">Book '+pkg+' on WhatsApp</a> · <a href="#packages">See all packages</a>';
@@ -246,7 +246,7 @@ var book={pkg:'',price:'',step:0,ans:{}};
 var bookSteps=[
  {key:'date',q:'What date is the party?',hint:'Pick a date, then tap Next. No date, no cake.',type:'date'},
  {key:'time',q:'What time should we start?',hint:'Pick one time.',type:'choice',opts:['12pm','2pm','4pm','6pm','7pm','8pm']},
- {key:'people',q:'How many people are coming?',hint:'A rough number is fine. We will confirm the exact count later.',type:'choice',opts:['Up to 10 people','11 to 20 people','More than 20 / big crowd','Not fixed yet']},
+ {key:'people',q:'How many people are coming?',hint:'Choose a number from 1 to 30. A rough number is fine.',type:'people'},
  {key:'decoration',q:'How should the decoration look?',hint:'Pick one. We will handle the drama.',type:'choice',opts:['Basic decoration (inside the cafe)','Slightly heavy, with your photos','Most beautiful, inside + outside','No decoration']},
  {key:'cake',q:'Want a cake?',hint:'Pick one.',type:'choice',opts:['Yes, cake included','Yes, we will bring our own cake','No cake']},
  {key:'ac',q:'Want AC?',hint:'AC is optional with every package.',type:'choice',opts:['Yes, AC please','No, without AC is fine']},
@@ -264,10 +264,11 @@ function renderBook(){
  var b=document.getElementById('bookBody');
  if(i>=bookSteps.length){renderSummary(b);return;}
  var st=bookSteps[i],h='<div class="book-q">'+st.q+'</div><p class="book-hint">'+st.hint+'</p><div class="book-error" id="bookErr"></div>';
- if(st.type==='choice'){h+='<div class="choices">'+st.opts.map(function(o){return '<button class="choice" type="button" onclick="pickBook(\''+st.key+'\',this.textContent)">'+o+'</button>'}).join('')+'</div>';}
+ if(st.type==='people'){h+='<div class="people-grid">'+Array.from({length:30},function(_,i){var n=i+1;return '<button class="choice" type="button" aria-label="'+n+' people" onclick="pickBook(\'people\',\''+n+(n===1?' person':' people')+'\')">'+n+'</button>'}).join('')+'</div>';}
+ else if(st.type==='choice'){h+='<div class="choices">'+st.opts.map(function(o){return '<button class="choice" type="button" onclick="pickBook(\''+st.key+'\',this.textContent)">'+o+'</button>'}).join('')+'</div>';}
  else if(st.type==='date'){h+='<input class="book-input" id="bookDate" type="date"><div class="book-actions">'+backBtn()+'<button class="btn" type="button" onclick="nextDate()">NEXT</button></div>';}
  else{h+='<input class="book-input" id="bookName" type="text" placeholder="Your name" autocomplete="name"><input class="book-input" id="bookPhone" type="tel" placeholder="WhatsApp number" autocomplete="tel"><div class="book-actions">'+backBtn()+'<button class="btn" type="button" onclick="nextContact()">SEE SUMMARY</button></div>';}
- if(st.type==='choice'&&i>0)h+='<div class="book-actions">'+backBtn()+'</div>';
+ if((st.type==='choice'||st.type==='people')&&i>0)h+='<div class="book-actions">'+backBtn()+'</div>';
  b.innerHTML=h;
  if(st.type==='date'){var d=document.getElementById('bookDate');d.min=new Date().toISOString().split('T')[0];if(book.ans.date)d.value=book.ans.dateRaw||'';}
 }
