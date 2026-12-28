@@ -24,6 +24,8 @@ body{font-family:Arial,Helvetica,sans-serif;background:#f6efe3;color:#191713;lin
 .brand{font-family:Georgia,serif;font-size:21px;font-weight:800;letter-spacing:.02em}
 .nav{font-size:13px;font-weight:800}
 .nav a{color:#191713;text-decoration:none;margin-left:16px}
+.nav a.menu-btn{background:#e8b93e;border:2px solid #191713;box-shadow:3px 3px 0 #191713;padding:8px 14px;font-size:13px;letter-spacing:.04em}
+.nav a.menu-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191713}
 .btn{display:inline-block;background:#e8b93e;color:#191713;border:2px solid #191713;padding:12px 20px;font-weight:800;text-decoration:none;box-shadow:5px 5px 0 #191713;font-size:14px;text-align:center}
 .btn.light{background:#fff8ec}
 .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #191713}
@@ -89,7 +91,8 @@ footer{background:#191713;color:#f6efe3;text-align:center;padding:26px 20px;font
 footer b{font-family:Georgia,serif;font-size:20px;display:block;margin-bottom:8px}
 footer a{color:#e8b93e}
 @media(max-width:720px){
- .nav a:not(:last-child){display:none}
+ .nav a:not(:first-child):not(:last-child){display:none}
+ .nav a{margin-left:10px}
  .hero{grid-template-columns:1fr;padding-top:26px;gap:28px}
  h1{font-size:34px}
  .steps,.cards,.split{grid-template-columns:1fr}
@@ -140,7 +143,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{font-family:Georgia,serif;
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="index.html" style="color:#191713;text-decoration:none">STAR'S CAFE</a>
-<nav class="nav"><a href="menu.html">Menu</a><a href="offers.html">Offers</a><a href="birthday.html">Birthday</a><a href="contact.html">Contact</a></nav></header>
+<nav class="nav"><a class="menu-btn" href="menu.html">MENU</a><a href="offers.html">Offers</a><a href="birthday.html">Birthday</a><a href="contact.html">Contact</a></nav></header>
 
 <main>
 <div class="wrap hero">
