@@ -79,6 +79,20 @@ footer a{color:#e8b93e}
  .hero .cta .btn{flex:1}
  section{padding:30px 0}
 }
+
+.suggester{background:#fff8ec;border:2px solid #191713;border-radius:18px;box-shadow:6px 6px 0 #191713;padding:18px;margin:0 0 24px}
+.suggester h3{font-family:Georgia,serif;font-size:20px;margin-bottom:6px}.suggester p{font-size:14px;color:#4a4438;margin-bottom:12px}
+.suggester .row{display:flex;flex-wrap:wrap;gap:10px}.suggester select,.suggester input{flex:1;min-width:140px;padding:11px;border:2px solid #191713;border-radius:10px;background:#fff;font-weight:700}
+.suggest-result{margin-top:14px;font-weight:800;display:none;background:#123c33;color:#f6efe3;padding:14px;border-radius:12px}.suggest-result a{color:#e8b93e}
+.pkg-note{font-size:12.5px;background:rgba(232,185,62,.25);border:1.5px dashed #191713;border-radius:10px;padding:9px;margin:0 0 12px}
+.terms-btn{width:100%;margin-top:10px;background:#fff8ec;border:2px solid #191713;padding:11px;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 #191713}
+.card.mid .terms-btn{color:#191713}
+#helper{position:fixed;right:16px;bottom:16px;z-index:120;width:min(320px,calc(100vw - 32px));background:#fff8ec;border:2px solid #191713;border-radius:18px;box-shadow:7px 7px 0 #191713;padding:18px;display:none}
+#helper h3{font-family:Georgia,serif;margin-bottom:6px}#helper p{font-size:13.5px;color:#4a4438;margin-bottom:10px}
+#helper select,#helper input{width:100%;padding:10px;border:2px solid #191713;border-radius:10px;margin-bottom:8px;background:#fff;font-weight:700}
+#helper .close{position:absolute;top:8px;right:12px;background:none;border:none;font-size:20px;font-weight:800;cursor:pointer}
+dialog{border:2px solid #191713;border-radius:18px;box-shadow:8px 8px 0 #191713;padding:24px;max-width:min(560px,92vw);margin:auto;background:#fff8ec;color:#191713}
+dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{font-family:Georgia,serif;font-size:22px;margin-bottom:12px}dialog li{margin:0 0 8px 18px;font-size:14.5px}
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="index.html" style="color:#191713;text-decoration:none">STAR'S CAFE</a>
@@ -102,6 +116,15 @@ footer a{color:#e8b93e}
 
 <div class="marquee">BIRTHDAY PACKAGES <b>•</b> CAKE <b>•</b> DECORATION <b>•</b> SNACKS <b>•</b> PHOTO CORNER <b>•</b> BOOK ON WHATSAPP</div>
 
+<section style="padding-bottom:0"><div class="wrap"><div class="suggester" id="suggester">
+<h3>Birthday Package Suggester</h3><p>Answer 4 quick things, we will suggest the best package for you.</p>
+<div class="row">
+<select id="sg-people" aria-label="How many people"><option value="">How many people?</option><option value="small">Up to 10 people</option><option value="mid">11 to 20 people</option><option value="big">More than 20 / big crowd</option></select>
+<input id="sg-date" type="date" aria-label="Party date">
+<select id="sg-deco" aria-label="Decoration"><option value="">Decoration?</option><option value="basic">Basic decoration</option><option value="photos">Heavy decoration with photos</option><option value="best">Most beautiful, inside + outside</option></select>
+<select id="sg-cake" aria-label="Cake"><option value="">Cake chahiye?</option><option value="yes">Yes, cake</option><option value="no">No cake</option></select>
+<button class="btn" type="button" onclick="suggestPkg('sg')">SUGGEST BEST PACKAGE</button></div>
+<div class="suggest-result" id="sg-result"></div></div></div></section>
 <section><div class="wrap">
  <h2>Booking is simple</h2><p class="sub">No long form. One tap on WhatsApp, then we talk and confirm.</p>
  <div class="steps">
@@ -117,18 +140,18 @@ footer a{color:#e8b93e}
  <div class="cards">
   <article class="card"><span class="tag">BASIC</span><h3>Basic</h3>
    <div class="price">₹1,499</div><div class="previewprice">Confirm on WhatsApp</div>
-   <ul><li>2 hours</li><li>Basic decoration (inside the cafe)</li><li>₹500 per person, full unlimited</li><li>1 cake (500g)</li><li>Tea / coffee included</li></ul>
-   <a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Basic%20birthday%20package%20%E2%82%B91%2C499">BOOK BASIC ON WHATSAPP</a></article>
+   <ul><li>2 hours</li><li>Basic decoration (inside the cafe)</li><li>₹500 per person, full unlimited</li><li>1 cake (500g)</li><li>Tea / coffee included</li><li>AC optional, if you want</li><li>Live music optional</li></ul><p class="pkg-note"><b>Note:</b> We can also arrange other food, other than the menu items. Please order at least 24 hours before. Orders before 24 hours only will be considered.</p>
+   <a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Basic%20birthday%20package%20%E2%82%B91%2C499">BOOK BASIC ON WHATSAPP</a><button class="terms-btn" type="button" onclick="document.getElementById('termsDialog').showModal()">READ TERMS AND CONDITIONS</button></article>
 
   <article class="card mid"><span class="tag">PREMIUM</span><h3>Premium</h3>
    <div class="price">₹2,499</div><div class="previewprice">Confirm on WhatsApp</div>
-   <ul><li>3 hours</li><li>Cake included</li><li>Slightly heavy decoration with your photos (inside the cafe)</li><li>₹500 per person, full unlimited</li></ul>
-   <a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Premium%20birthday%20package%20%E2%82%B92%2C499">BOOK PREMIUM ON WHATSAPP</a></article>
+   <ul><li>3 hours</li><li>Cake included</li><li>Slightly heavy decoration with your photos (inside the cafe)</li><li>₹500 per person, full unlimited</li><li>AC optional, if you want</li><li>Live music optional</li></ul><p class="pkg-note"><b>Note:</b> We can also arrange other food, other than the menu items. Please order at least 24 hours before. Orders before 24 hours only will be considered.</p>
+   <a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Premium%20birthday%20package%20%E2%82%B92%2C499">BOOK PREMIUM ON WHATSAPP</a><button class="terms-btn" type="button" onclick="document.getElementById('termsDialog').showModal()">READ TERMS AND CONDITIONS</button></article>
 
   <article class="card"><span class="tag">DELUXE</span><h3>Deluxe</h3>
    <div class="price">₹4,999</div><div class="previewprice">Confirm on WhatsApp</div>
-   <ul><li>4 hours</li><li>Premium decoration + theme</li><li>1 cake (2kg)</li><li>Full snacks + shakes</li><li>Dedicated host + photography</li></ul>
-   <a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Deluxe%20birthday%20package%20%E2%82%B94%2C999">BOOK DELUXE ON WHATSAPP</a></article>
+   <ul><li>4 hours, for a big crowd</li><li>Most beautiful decoration, inside the cafe and outside area also covered</li><li>Cake included</li><li>Party popper</li><li>₹500 per person, unlimited food</li><li>Live music</li><li>AC optional, if you want</li></ul><p class="pkg-note"><b>Note:</b> We can also arrange other food, other than the menu items. Please order at least 24 hours before. Orders before 24 hours only will be considered.</p>
+   <a class="btn" target="_blank" href="https://wa.me/919326222019?text=Hello%20Star's%20Cafe%2C%20I%20want%20the%20Deluxe%20birthday%20package%20%E2%82%B94%2C999">BOOK DELUXE ON WHATSAPP</a><button class="terms-btn" type="button" onclick="document.getElementById('termsDialog').showModal()">READ TERMS AND CONDITIONS</button></article>
  </div>
  <div class="note"><b>Good to know:</b> Food orders during a birthday booking are charged separately, unless included in your package. Final package details will be confirmed on WhatsApp.</div>
 </div></section>
@@ -152,4 +175,41 @@ footer a{color:#e8b93e}
 <div class="wrap" style="padding-bottom:34px"><h3 style="font-family:Georgia,serif;margin-bottom:12px">Find us</h3><iframe title="Star's Cafe location map" src="https://www.google.com/maps?q=Star%27s+Cafe+B-01+Laxmi+Dhule+Complex+near+Achole+Talav+Gate+No.+2+Nalasopara+East+401209&output=embed" width="100%" height="320" style="border:2px solid #191713;border-radius:18px" loading="lazy"></iframe></div>
 <footer><b>STAR'S CAFE</b><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms and Conditions</a><br>© 2026 Star's Cafe, Nalasopara East · Open 11am to 11pm</footer>
 <div id="cookiebar" style="display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:99;background:#123c33;color:#f6efe3;border:2px solid #191713;box-shadow:6px 6px 0 #191713;padding:16px;border-radius:16px"><p style="margin:0 0 12px">We use cookies to improve your visit. By tapping Accept, you agree to our <a style="color:#e8b93e" href="privacy.html">Privacy Policy</a>.</p><button class="btn" onclick="acceptCookies()">ACCEPT COOKIES</button></div><script>if(!localStorage.getItem('cookiesAccepted')){document.getElementById('cookiebar').style.display='block';}function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.getElementById('cookiebar').style.display='none';}</script>
+<dialog id="termsDialog"><h3>Birthday Terms and Conditions</h3><ul>
+<li>Please read these terms before booking. Booking is confirmed only after we confirm on WhatsApp.</li>
+<li>No outside food allowed. Cake from outside only if we agree on WhatsApp before booking.</li>
+<li>Special things like roses, flowers, photos, theme items or any special arrangement: please tell us before, so we can arrange it in time.</li>
+<li>Other food, other than menu items, can be arranged. Order at least 24 hours before. Orders before 24 hours only will be considered.</li>
+<li>₹500 per person unlimited food is per person. Package price and per-person charge are separate, final total will be confirmed on WhatsApp.</li>
+<li>AC is optional in every package, if you want. Please tell us while booking.</li>
+<li>Live music is subject to availability on your date. Please confirm on WhatsApp.</li>
+<li>Decoration photos for Premium must be sent before the party day.</li>
+<li>Please reach on time. Extra time depends on cafe availability and may be charged extra.</li>
+<li>Any damage to cafe property or decoration during the party will be charged.</li>
+<li>Please keep music and celebration decent for other cafe customers.</li>
+<li>Date change or cancellation: please tell us as early as possible on WhatsApp.</li>
+<li>Star's Cafe can change package details or prices. Final details confirmed on WhatsApp will apply.</li></ul>
+<button class="btn" type="button" onclick="document.getElementById('termsDialog').close()">I UNDERSTAND, CLOSE</button></dialog>
+
+<div id="helper" role="dialog" aria-label="Birthday helper"><button class="close" type="button" aria-label="Close" onclick="document.getElementById('helper').style.display='none'">×</button>
+<h3>Birthday helper</h3><p>Tell us a little, we will suggest the best package for you.</p>
+<select id="hp-people"><option value="">How many people are there?</option><option value="small">Up to 10 people</option><option value="mid">11 to 20 people</option><option value="big">More than 20 / big crowd</option></select>
+<input id="hp-date" type="date" aria-label="Party date">
+<select id="hp-deco"><option value="">How decoration you want?</option><option value="basic">Basic decoration</option><option value="photos">Heavy decoration with photos</option><option value="best">Most beautiful, inside + outside</option></select>
+<select id="hp-cake"><option value="">Do you want cake?</option><option value="yes">Yes, cake</option><option value="no">No cake</option></select>
+<button class="btn" style="width:100%" type="button" onclick="suggestPkg('hp')">SUGGEST BEST PACKAGE</button>
+<div class="suggest-result" id="hp-result"></div></div>
+<script>
+function suggestPkg(p){
+ var people=document.getElementById(p+'-people').value, date=document.getElementById(p+'-date').value,
+ deco=document.getElementById(p+'-deco').value, cake=document.getElementById(p+'-cake').value, r=document.getElementById(p+'-result');
+ var pkg='Basic',price='₹1,499';
+ if(people==='big'||deco==='best'){pkg='Deluxe';price='₹4,999';}
+ else if(people==='mid'||deco==='photos'||cake==='yes'&&deco!=='basic'){pkg='Premium';price='₹2,499';}
+ var msg='Hello Star\'s Cafe, I want the '+pkg+' birthday package '+price+(date?'. Date: '+date:'')+(people?'. People: '+document.getElementById(p+'-people').selectedOptions[0].text:'');
+ r.style.display='block';
+ r.innerHTML='Best for you: <b>'+pkg+' '+price+'</b>'+(date?' for '+date:'')+'.<br><a target="_blank" href="https://wa.me/919326222019?text='+encodeURIComponent(msg)+'">Book '+pkg+' on WhatsApp</a> · <a href="#packages">See all packages</a>';
+}
+setTimeout(function(){var h=document.getElementById('helper'); if(h) h.style.display='block';},12000);
+</script>
 </body></html>
