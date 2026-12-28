@@ -1,0 +1,27 @@
+# Star's Cafe
+
+> Pure veg cafe in Nalasopara East, Maharashtra, since 2022. Open daily 11am to 11pm.
+
+## Key facts
+- Address: Shop B/01, Laxmi Dhule Complex, near Achole Talav Gate No. 2, Nalasopara East 401209, Maharashtra, India
+- Phone and WhatsApp: +91 93262 22019
+- Email: starscafe424@gmail.com
+- Hours: 11:00 AM to 11:00 PM, every day
+- Serves: coffee, pizza, burgers, sandwiches, pasta, mojitos, shakes and combo packs
+- Instagram: https://www.instagram.com/stars_cafe_since2022/
+
+## Pages
+- Home: https://stars-cafe-website.vercel.app/
+- Menu and combo packs: https://stars-cafe-website.vercel.app/menu.html
+- Current offers, student offer and loyalty card: https://stars-cafe-website.vercel.app/offers.html
+- Birthday party packages from Rs 1,499, plus Rs 500 per person unlimited food option: https://stars-cafe-website.vercel.app/birthday.html
+- Contact and directions: https://stars-cafe-website.vercel.app/contact.html
+- Reviews: https://stars-cafe-website.vercel.app/reviews.html
+- Terms, including birthday terms: https://stars-cafe-website.vercel.app/terms.html
+
+## Offers mentioned on the site
+- Dine-in combo Rs 199: veg cheese pizza, veg burger, fries and Coke.
+- Burger Combo Rs 299 and Pizza Combo Rs 499.
+- Student offer: 15% off with a valid student ID, 12pm to 5pm, dine-in, terms apply.
+- Loyalty card: 1 stamp on orders above Rs 99, 5 stamps for a free regular Cold Coffee or Mojito, terms apply.
+- Seasonal offers have dates on the offers page; check that page for current validity before quoting them.
