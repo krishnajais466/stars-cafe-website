@@ -363,4 +363,6 @@ function sendBook(){
  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
  els.forEach(function(e){io.observe(e)});})();
 </script>
-</body></html>
+<style id="tablet-menubar-fix">/* iPad/tablet: menu sits below header, never behind it */
+@media(min-width:641px) and (max-width:1180px){.rollmenu{max-height:calc(100dvh - 130px);overflow-y:auto;-webkit-overflow-scrolling:touch}.rollmenu a{padding:12px 16px!important;font-size:16px}}
+</style><script id="tablet-menubar-fix-js">(function(){var t=document.querySelector('.topbar'),m=document.getElementById('rollmenu'),b=document.getElementById('burger');if(!t||!m)return;function place(){m.style.setProperty('top',Math.round(t.getBoundingClientRect().bottom)+'px','important')}place();window.addEventListener('resize',place);window.addEventListener('scroll',place,{passive:true});if(b)b.addEventListener('click',function(){requestAnimationFrame(place)});m.addEventListener('click',function(e){if(e.target.closest('a')&&b&&m.classList.contains('open'))b.click()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b&&m.classList.contains('open'))b.click()})})();</script></body></html>
