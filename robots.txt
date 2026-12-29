@@ -1,8 +1,31 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /birthday-packages.html
 
-Sitemap: https://stars-cafe-website.vercel.app/sitemap.xml
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 User-agent: AhrefsBot
 Disallow: /
@@ -15,3 +38,5 @@ Disallow: /
 
 User-agent: DotBot
 Disallow: /
+
+Sitemap: https://stars-cafe-website.vercel.app/sitemap.xml
