@@ -189,8 +189,19 @@ blockquote{hanging-punctuation:first last;text-indent:-.45em;margin-left:.45em}
 #qerr{color:#8a1f1f;font-weight:800;min-height:20px;margin:8px 0}
 input[aria-invalid="true"]{border-color:#8a1f1f!important;box-shadow:3px 3px 0 rgba(138,31,31,.35)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<div id="skeleton"><div class="sk"><div class="sk-bar" style="width:45%"></div><div class="sk-bar sk-hero"></div><div class="sk-bar" style="width:70%"></div><div class="sk-bar" style="width:55%"></div></div></div>
+</style><style id="sc-skeleton-css">/*skeleton loading all pages 30Dec2026*/
+#skeleton{position:fixed;inset:0;z-index:999;background:#f6efe3;padding:86px 20px 20px;transition:opacity .45s ease;overflow:hidden}
+#skeleton.hide{opacity:0;pointer-events:none}
+#skeleton .sk{max-width:980px;margin:0 auto}
+#skeleton .sk-bar{height:22px;border-radius:8px;background:linear-gradient(90deg,#e5d9bd 25%,#f8f1de 50%,#e5d9bd 75%);background-size:200% 100%;animation:sc-shimmer 1.2s infinite;margin:14px 0}
+#skeleton .sk-hero{height:min(300px,42vh);border-radius:22px;border:2px solid #e5d9bd}
+#skeleton .sk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+#skeleton .sk-card{height:110px;border-radius:16px}
+@media(max-width:640px){#skeleton{padding-top:76px}#skeleton .sk-row{grid-template-columns:1fr}#skeleton .sk-card{height:72px}#skeleton .sk-card:nth-child(3){display:none}}
+@keyframes sc-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#skeleton .sk-bar{animation:none}#skeleton{transition:none}}
+</style></head><body><div id="skeleton" aria-hidden="true"><div class="sk"><div class="sk-bar" style="width:45%"></div><div class="sk-bar sk-hero"></div><div class="sk-bar" style="width:70%"></div><div class="sk-bar" style="width:55%"></div><div class="sk-row"><div class="sk-bar sk-card"></div><div class="sk-bar sk-card"></div><div class="sk-bar sk-card"></div></div></div></div><noscript><style>#skeleton{display:none}</style></noscript>
+</div>
 
 <div class="marquee"><div class="marquee-track"><span>New Year Party Pack 31 Dec: 4 Pizzas ₹499 + 2 Mojito</span><span>Loyalty Double Stamp 31 Dec and 1 Jan</span><span>Live Music Night 1 Jan, 8pm to 11pm, Free Entry, 10% OFF on all cafe items</span><span>₹199 Dine-In Combo: Veg Cheese Pizza + Veg Burger + Fries + Coke</span><span>Student Offer: Show student ID, 12pm to 5pm, 15% OFF on all food and drinks</span><span>Open daily 11am to 11pm</span><span>Call or WhatsApp 93262 22019</span><span>New Year Party Pack 31 Dec: 4 Pizzas ₹499 + 2 Mojito</span><span>Loyalty Double Stamp 31 Dec and 1 Jan</span><span>Live Music Night 1 Jan, 8pm to 11pm, Free Entry, 10% OFF on all cafe items</span><span>₹199 Dine-In Combo: Veg Cheese Pizza + Veg Burger + Fries + Coke</span><span>Student Offer: Show student ID, 12pm to 5pm, 15% OFF on all food and drinks</span><span>Open daily 11am to 11pm</span><span>Call or WhatsApp 93262 22019</span></div></div>
 
@@ -293,7 +304,7 @@ function reset(){clearInterval(timer);timer=setInterval(function(){go(cur+1);},3
 document.getElementById('nextSlide').onclick=function(){go(cur+1);reset();};
 document.getElementById('prevSlide').onclick=function(){go(cur-1);reset();};
 </script>
-<script>window.addEventListener('load',function(){setTimeout(function(){document.getElementById('skeleton').classList.add('hide');},450);});</script>
+
 
 <div id="cookiebar" style="display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:99;background:#123c33;color:#f6efe3;border:2px solid #191713;box-shadow:6px 6px 0 #191713;padding:16px;border-radius:16px">
 <p style="margin:0 0 12px">We use cookies to improve your visit. By tapping Accept, you agree to our <a style="color:#e8b93e" href="privacy.html">Privacy Policy</a>.</p>
@@ -306,4 +317,4 @@ function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.
 <script>/*revealFallback*/setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<window.innerHeight)e.classList.add('in');});},400);</script>
 <style id="tablet-menubar-fix">/* iPad/tablet: menu sits below header, never behind it */
 @media(min-width:641px) and (max-width:1180px){.rollmenu{max-height:calc(100dvh - 130px);overflow-y:auto;-webkit-overflow-scrolling:touch}.rollmenu a{padding:12px 16px!important;font-size:16px}}
-</style><script id="tablet-menubar-fix-js">(function(){var t=document.querySelector('.topbar'),m=document.getElementById('rollmenu'),b=document.getElementById('burger');if(!t||!m)return;function place(){m.style.setProperty('top',Math.round(t.getBoundingClientRect().bottom)+'px','important')}place();window.addEventListener('resize',place);window.addEventListener('scroll',place,{passive:true});if(b)b.addEventListener('click',function(){requestAnimationFrame(place)});m.addEventListener('click',function(e){if(e.target.closest('a')&&b&&m.classList.contains('open'))b.click()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b&&m.classList.contains('open'))b.click()})})();</script></body></html>
+</style><script id="tablet-menubar-fix-js">(function(){var t=document.querySelector('.topbar'),m=document.getElementById('rollmenu'),b=document.getElementById('burger');if(!t||!m)return;function place(){m.style.setProperty('top',Math.round(t.getBoundingClientRect().bottom)+'px','important')}place();window.addEventListener('resize',place);window.addEventListener('scroll',place,{passive:true});if(b)b.addEventListener('click',function(){requestAnimationFrame(place)});m.addEventListener('click',function(e){if(e.target.closest('a')&&b&&m.classList.contains('open'))b.click()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b&&m.classList.contains('open'))b.click()})})();</script><script id="sc-skeleton-js">(function(){var s=document.getElementById('skeleton');if(!s)return;var done=false;function hide(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},500)}window.addEventListener('load',function(){setTimeout(hide,650)});setTimeout(hide,2800);if(document.readyState==='complete')setTimeout(hide,650)})();</script></body></html>
