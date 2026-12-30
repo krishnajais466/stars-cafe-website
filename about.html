@@ -85,7 +85,106 @@ input[aria-invalid="true"]{border-color:#8a1f1f!important;box-shadow:3px 3px 0 r
 <div><b>Fresh cafe vibes</b><span>A cosy place for coffee, snacks and long talks with your favourite people.</span></div>
 <div><b>Food for everyone</b><span>Pizza, burgers, pasta, mojitos, shakes, combos and more, all 100% pure veg.</span></div>
 <div><b>Celebrate here</b><span>Birthday packages with decoration, cake options and unlimited food choices.</span></div>
-</div></div></div></section>
+</div>
+<style>/*sc-about-rich 30Dec2026*/
+.about-rich{margin-top:30px;text-align:left}
+.about-rich h2{font-family:Georgia,serif;font-size:clamp(24px,5vw,32px);margin:0 0 10px;color:#123c33}
+.about-rich h3{font-family:Georgia,serif;font-size:20px;margin:0 0 8px;color:#123c33}
+.about-rich p{line-height:1.65;font-size:15.5px;color:#3d382e}
+.about-kicker{color:#9a7414;font-weight:900;letter-spacing:2.5px;font-size:11px;text-transform:uppercase;margin-bottom:8px}
+.about-story{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch;margin-top:26px}
+.about-panel{background:#fffaf0;border:2px solid #191713;box-shadow:5px 5px 0 #191713;padding:20px}
+.about-panel.dark{background:#123c33;color:#f6efe3}.about-panel.dark h3{color:#e8b93e}.about-panel.dark p{color:#f6efe3}
+.about-timeline{list-style:none;margin:14px 0 0;padding:0}
+.about-timeline li{position:relative;padding:0 0 16px 24px;line-height:1.55;font-size:14.5px}
+.about-timeline li:before{content:"";position:absolute;left:2px;top:6px;width:9px;height:9px;border-radius:50%;background:#e8b93e;border:2px solid #191713}
+.about-timeline li:after{content:"";position:absolute;left:7px;top:20px;bottom:0;width:2px;background:#cbbd97}
+.about-timeline li:last-child:after{display:none}
+.about-timeline b{color:#e8b93e}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.about-tile{background:#fffaf0;border:2px solid #191713;padding:18px;box-shadow:4px 4px 0 rgba(18,60,51,.9);transition:transform .25s ease,box-shadow .25s ease}
+.about-tile:hover{transform:translateY(-4px);box-shadow:6px 8px 0 rgba(18,60,51,.9)}
+.about-tile b{display:block;color:#123c33;margin-bottom:7px}
+.about-tile span{line-height:1.55;font-size:14.5px;color:#3d382e}
+.about-suggest{margin-top:28px;background:#123c33;color:#f6efe3;border:2px solid #191713;box-shadow:6px 6px 0 #191713;padding:22px}
+.about-suggest h2{color:#e8b93e}.about-suggest p{color:#f6efe3}
+.about-picks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.about-pick{background:#f6efe3;color:#191713;border:2px solid #191713;padding:16px;transition:transform .25s ease}
+.about-pick:hover{transform:translateY(-3px)}
+.about-pick b{display:block;margin-bottom:6px;color:#123c33}
+.about-pick span{line-height:1.55;font-size:14.5px}
+.about-pick a{display:inline-block;margin-top:10px;font-weight:900;color:#8a6508;text-decoration:none;border-bottom:2px solid #e8b93e}
+.about-strip{display:flex;gap:28px;overflow:hidden;white-space:nowrap;margin:28px -6px 4px;padding:10px 0;border-top:2px solid #191713;border-bottom:2px solid #191713;font-weight:900;letter-spacing:1.5px;font-size:12px;color:#123c33}
+.about-strip span{animation:about-slide 22s linear infinite}
+@keyframes about-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.about-visit{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.about-visit div{border:2px solid #191713;background:#e8b93e;padding:16px;box-shadow:4px 4px 0 #191713}
+.about-visit b{display:block;margin-bottom:6px}.about-visit span{line-height:1.5;font-size:14.5px}
+.about-rich .btn{transition:transform .2s ease,box-shadow .2s ease}
+.about-rich .btn:hover{transform:translateY(-2px)}
+.about-rich .btn:active{transform:translateY(1px) scale(.99)}
+@media(max-width:760px){.about-story,.about-grid,.about-picks,.about-visit{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.about-strip span{animation:none}.about-tile,.about-pick,.about-rich .btn{transition:none}}
+</style>
+<div class="about-rich">
+  <div class="about-story">
+    <div class="about-panel reveal">
+      <div class="about-kicker">Our story</div>
+      <h2>A neighbourhood cafe, made for everyday moments.</h2>
+      <p>Star's Cafe started in Nalasopara East in 2022 with a simple idea. Good pure veg food, a comfortable place to sit, and prices that students, families and friends can enjoy without thinking twice.</p>
+      <p>Come for a quick cold coffee between classes, stay for pizza and long talks, or book the space for a birthday with your favourite people. Small cafe, warm welcome, fresh vibes.</p>
+    </div>
+    <div class="about-panel dark reveal">
+      <div class="about-kicker">Since 2022</div>
+      <h3>How we grew</h3>
+      <ul class="about-timeline">
+        <li><b>2022</b> Star's Cafe opened near Achole Talav, Nalasopara East.</li>
+        <li><b>Every day</b> Pure veg pizza, burgers, pasta, mojitos, shakes and more, 11am to 11pm.</li>
+        <li><b>Now</b> Combos, student offers, loyalty stamps and birthday packages for everyone.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:30px">
+    <div class="about-kicker">What you will find here</div>
+    <h2>More than a menu.</h2>
+    <p>Everything is 100% pure veg. Order one favourite, or share a combo with the table. If you are not sure where to start, our suggestions below will help.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-tile reveal"><b>Pizza, burgers and pasta</b><span>Comfort food for lunch, evening snacks and family dinners.</span></div>
+    <div class="about-tile reveal"><b>Cold coffee and mojitos</b><span>Something chilled for hot afternoons and long conversations.</span></div>
+    <div class="about-tile reveal"><b>Shakes and desserts</b><span>A sweet finish after food, or a treat on its own.</span></div>
+    <div class="about-tile reveal"><b>Combos that save money</b><span>Dine-in combos for friends and family who want more for less.</span></div>
+    <div class="about-tile reveal"><b>Student friendly</b><span>Student offer in the afternoon with a valid student ID, dine-in.</span></div>
+    <div class="about-tile reveal"><b>Loyalty card</b><span>Collect stamps on your visits and earn a free cold coffee or mojito.</span></div>
+  </div>
+
+  <div class="about-suggest reveal">
+    <div class="about-kicker" style="color:#e8b93e">Our suggestions</div>
+    <h2>First visit? Start here.</h2>
+    <p>Tell us the mood, we will point you to the right table order. These are easy picks for different plans.</p>
+    <div class="about-picks">
+      <div class="about-pick"><b>With friends</b><span>Share a combo, add fries and mojitos, and keep the bill friendly.</span><br><a href="offers.html">See offers</a></div>
+      <div class="about-pick"><b>Student break</b><span>Come between 12pm and 5pm with your student ID for the student offer.</span><br><a href="offers.html">Student offer</a></div>
+      <div class="about-pick"><b>Family time</b><span>Pizza, burgers and shakes for everyone, with seating to relax together.</span><br><a href="menu.html">See full menu</a></div>
+      <div class="about-pick"><b>Birthday plan</b><span>Decoration, cake options and unlimited food choices, for a couple, family or full party.</span><br><a href="birthday.html">Birthday packages</a></div>
+    </div>
+  </div>
+
+  <div class="about-strip" aria-hidden="true"><span>100% PURE VEG · OPEN 11AM TO 11PM · PIZZA · BURGER · COLD COFFEE · MOJITO · COMBOS · BIRTHDAYS ·&nbsp;</span><span>100% PURE VEG · OPEN 11AM TO 11PM · PIZZA · BURGER · COLD COFFEE · MOJITO · COMBOS · BIRTHDAYS ·&nbsp;</span></div>
+
+  <div class="reveal" style="margin-top:26px">
+    <div class="about-kicker">Plan your visit</div>
+    <h2>Come hungry, leave happy.</h2>
+  </div>
+  <div class="about-visit">
+    <div class="reveal"><b>Open daily</b><span>11am to 11pm, every day of the week.</span></div>
+    <div class="reveal"><b>Easy to reach</b><span>Near Achole Talav Gate No. 2, Nalasopara East.</span></div>
+    <div class="reveal"><b>Book on WhatsApp</b><span>Message us for birthday bookings and table questions.</span></div>
+  </div>
+  <p class="reveal" style="margin-top:22px"><a class="btn" href="menu.html">SEE MENU</a> <a class="btn" href="birthday.html">BIRTHDAY PACKAGES</a> <a class="btn" target="_blank" href="https://wa.me/919326222019">WHATSAPP US</a></p>
+</div>
+</div></div></section>
 
 <div style="max-width:900px;margin:24px auto;text-align:left">
 <h3 style="font-family:Georgia,serif">Find us</h3>
