@@ -200,6 +200,39 @@ input[aria-invalid="true"]{border-color:#8a1f1f!important;box-shadow:3px 3px 0 r
 @media(max-width:640px){#skeleton{padding-top:76px}#skeleton .sk-row{grid-template-columns:1fr}#skeleton .sk-card{height:72px}#skeleton .sk-card:nth-child(3){display:none}}
 @keyframes sc-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){#skeleton .sk-bar{animation:none}#skeleton{transition:none}}
+</style><style id="sc-cinematic-home">/*Cinematic rules 31Dec2026 homepage: full-bleed indoor/outdoor photos, low-key dark grade, moderate type in scene, depth vignette, gentle scroll camera*/
+.cine-home{position:relative;overflow:hidden;isolation:isolate;background:#0c0a06;color:#f6efe3;padding:0;min-height:min(680px,88vh);display:flex;align-items:flex-end;--cine-zoom:1.06;--cine-y:0px}
+.cine-slides{position:absolute;inset:0;min-height:0!important;border:none!important;background:#0c0a06}
+.cine-slides img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;display:block;opacity:0;transition:opacity 1.1s ease;filter:brightness(.72) saturate(1.05) contrast(1.04);transform:scale(var(--cine-zoom)) translateY(var(--cine-y));will-change:transform,opacity}
+.cine-slides img.active{opacity:1;animation:none}
+.cine-slides .pos-front{object-position:center 30%}
+.cine-slides .pos-inside{object-position:center 42%}
+.cine-slides .pos-seating{object-position:center 48%}
+.cine-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,10,6,.88) 0%,rgba(12,10,6,.55) 52%,rgba(12,10,6,.14) 100%),linear-gradient(0deg,rgba(12,10,6,.95) 0%,rgba(12,10,6,.30) 48%,rgba(12,10,6,.08) 100%)}
+.cine-home::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 78% at 68% 34%,transparent 46%,rgba(12,10,6,.55) 100%)}
+.cine-inner{position:relative;z-index:2;display:block;width:100%;max-width:980px;margin:auto;padding:120px 20px 56px}
+.cine-inner>div{max-width:640px}
+.cine-home .reveal{opacity:1!important;transform:none!important}
+.cine-home .sticker{position:static;display:inline-block;margin:0 0 16px;transform:rotate(-3deg)!important}
+.cine-home h1{color:#f6efe3;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.cine-home h1 em{color:#e8b93e}
+.cine-home .lead{color:#f0e6d2;font-size:17px;line-height:1.55;text-shadow:0 1px 12px rgba(0,0,0,.6);margin:0}
+.cine-facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.cine-facts span{background:rgba(12,10,6,.62);color:#f6efe3;border:1.5px solid #e8b93e;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;backdrop-filter:blur(3px)}
+.cine-cta{display:flex;flex-wrap:wrap;gap:10px}
+.cine-home .dots{text-align:left;padding:16px 0 0}
+.cine-home .dots i{background:rgba(246,239,227,.45)}
+.cine-home .dots i.on{background:#e8b93e}
+.cine-home .slidearrow{top:auto;bottom:24px;transform:none;z-index:4}
+.cine-home .slidearrow:active{transform:scale(.92)}
+.cine-home #prevSlide{left:auto;right:78px}
+.cine-home #nextSlide{right:24px}
+.cine-frame{position:relative;overflow:hidden;border-radius:22px;border:2px solid #191713;box-shadow:8px 8px 0 rgba(18,60,51,.55);background:#0c0a06}
+.cine-frame img{display:block;width:100%;height:540px;object-fit:cover;object-position:center 26%;border:none!important;border-radius:0;filter:brightness(.9) saturate(1.05) contrast(1.03)}
+.cine-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(12,10,6,.72) 0%,transparent 42%),radial-gradient(95% 80% at 50% 40%,transparent 55%,rgba(12,10,6,.45) 100%)}
+.cine-frame figcaption{position:absolute;left:16px;bottom:14px;z-index:2;background:rgba(12,10,6,.66);color:#f6efe3;border:1.5px solid #e8b93e;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800}
+@media(max-width:640px){.cine-home{min-height:620px}.cine-inner{padding:96px 20px 40px}.cine-shade{background:linear-gradient(0deg,rgba(12,10,6,.96) 0%,rgba(12,10,6,.60) 54%,rgba(12,10,6,.16) 100%)}.cine-cta .btn{flex:1 1 40%;min-width:0;padding:12px 4px;font-size:11px}.cine-home .slidearrow{bottom:18px}.cine-home #prevSlide{right:72px}.cine-home #nextSlide{right:18px}.cine-frame img{height:440px}}
+@media(prefers-reduced-motion:reduce){.cine-slides img{transform:none;transition:none}}
 </style></head><body><div id="skeleton" aria-hidden="true"><div class="sk"><div class="sk-bar" style="width:45%"></div><div class="sk-bar sk-hero"></div><div class="sk-bar" style="width:70%"></div><div class="sk-bar" style="width:55%"></div><div class="sk-row"><div class="sk-bar sk-card"></div><div class="sk-bar sk-card"></div><div class="sk-bar sk-card"></div></div></div></div><noscript><style>#skeleton{display:none}</style></noscript>
 </div>
 
@@ -211,9 +244,8 @@ input[aria-invalid="true"]{border-color:#8a1f1f!important;box-shadow:3px 3px 0 r
 var b=document.getElementById('burger'),m=document.getElementById('rollmenu');
 b.onclick=function(){var open=m.classList.toggle('open');b.classList.toggle('open',open);b.setAttribute('aria-expanded',open);};
 </script>
-<div class="hero"><div class="wrap">
-<div><h1>Your chill corner since 2022.</h1><p>Coffee, pizza, burger, mojito and birthday parties in Nalasopara East. Open daily, 11am to 11pm.</p><br><a class="btn" target="_blank" href="https://share.google/Iohq5MjKu9vom0N3g">ORDER ON ZOMATO</a> <a class="btn" href="menu.html">EXPLORE OUR MENU</a> <a class="btn" style="background:#f6efe3" target="_blank" href="https://share.google/i8nufjHGKjX6Nd53N">RESERVE YOUR TABLE</a> <a class="btn" style="background:#f6efe3" href="birthday.html">VIEW BIRTHDAY PACKAGES</a></div>
-<div class="polaroid"><span class="sticker">#CHILL VIBES</span><div class="slideshow" id="slideshow"><button class="slidearrow" id="prevSlide" aria-label="Previous photo">←</button><button class="slidearrow" id="nextSlide" aria-label="Next photo">→</button><img class="active" src="images/cafe-1.svg" alt="Star's Cafe front" width="352" height="640" loading="eager" fetchpriority="high" decoding="async"><img src="images/cafe-2.svg" alt="Inside Star's Cafe" width="479" height="640" loading="lazy" decoding="async"><img src="images/cafe-3.svg" alt="Star's Cafe seating" width="479" height="640" loading="lazy" decoding="async"></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
+<div class="hero cine-home"><div class="slideshow cine-slides" id="slideshow"><button class="slidearrow" id="prevSlide" aria-label="Previous photo">&#8592;</button><button class="slidearrow" id="nextSlide" aria-label="Next photo">&#8594;</button><img class="active pos-front" src="images/cafe-1.svg" alt="Star's Cafe front in Nalasopara East" width="352" height="640" loading="eager" fetchpriority="high" decoding="async"><img class="pos-inside" src="images/cafe-2.svg" alt="Inside Star's Cafe with green walls and seating" width="479" height="640" loading="lazy" decoding="async"><img class="pos-seating" src="images/cafe-3.svg" alt="Star's Cafe seating with tables and chairs" width="479" height="640" loading="lazy" decoding="async"></div><div class="cine-shade"></div><div class="wrap cine-inner">
+<div><span class="sticker">#CHILL VIBES</span><h1>Your <em>chill corner</em> since 2022.</h1><p class="lead">Coffee, pizza, burger, mojito and birthday parties in Nalasopara East.</p><div class="cine-facts"><span>Open daily, 11am to 11pm</span><span>Pure veg cafe</span><span>Near Achole Talav Gate No. 2</span></div><div class="cine-cta"><a class="btn" target="_blank" href="https://share.google/Iohq5MjKu9vom0N3g">ORDER ON ZOMATO</a><a class="btn" href="menu.html">EXPLORE OUR MENU</a><a class="btn" style="background:#f6efe3" target="_blank" href="https://share.google/i8nufjHGKjX6Nd53N">RESERVE YOUR TABLE</a><a class="btn" style="background:#f6efe3" href="birthday.html">VIEW BIRTHDAY PACKAGES</a></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
 </div></div>
 <section id="menu"><div class="inner"><h2>From hot coffee to cheesy pizza</h2>
 <div class="cards">
@@ -222,7 +254,7 @@ b.onclick=function(){var open=m.classList.toggle('open');b.classList.toggle('ope
 <div class="card"><b>Birthday Parties</b><p>Special packages for your celebration. Book on WhatsApp.</p></div>
 </div></div></section>
 <section id="about"><div class="inner split">
-<img src="images/cafe-4.svg" alt="Inside Star's Cafe" width="480" height="640" loading="lazy" decoding="async">
+<figure class="cine-frame" style="margin:0"><img src="images/cafe-4.svg" alt="Inside Star's Cafe seating and green walls" width="480" height="640" loading="lazy" decoding="async"><figcaption>Inside Star's Cafe</figcaption></figure>
 <div><h2>Every flavour has a story.</h2><p>A small cafe with a big heart in Nalasopara East. Come for coffee, stay for the vibe.</p><br><a class="btn" href="https://wa.me/919326222019">BOOK ON WHATSAPP</a></div>
 </div></section>
 <section><div class="inner"><h2>Combo Packs</h2>
@@ -324,4 +356,6 @@ function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.
 <script>/*revealFallback*/setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<window.innerHeight)e.classList.add('in');});},400);</script>
 <style id="tablet-menubar-fix">/* iPad/tablet: menu sits below header, never behind it */
 @media(min-width:641px) and (max-width:1180px){.rollmenu{max-height:calc(100dvh - 130px);overflow-y:auto;-webkit-overflow-scrolling:touch}.rollmenu a{padding:12px 16px!important;font-size:16px}}
-</style><script id="tablet-menubar-fix-js">(function(){var t=document.querySelector('.topbar'),m=document.getElementById('rollmenu'),b=document.getElementById('burger');if(!t||!m)return;function place(){m.style.setProperty('top',Math.round(t.getBoundingClientRect().bottom)+'px','important')}place();window.addEventListener('resize',place);window.addEventListener('scroll',place,{passive:true});if(b)b.addEventListener('click',function(){requestAnimationFrame(place)});m.addEventListener('click',function(e){if(e.target.closest('a')&&b&&m.classList.contains('open'))b.click()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b&&m.classList.contains('open'))b.click()})})();</script><script id="sc-skeleton-js">(function(){var s=document.getElementById('skeleton');if(!s)return;var done=false;function hide(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},500)}window.addEventListener('load',function(){setTimeout(hide,650)});setTimeout(hide,2800);if(document.readyState==='complete')setTimeout(hide,650)})();</script></body></html>
+</style><script id="tablet-menubar-fix-js">(function(){var t=document.querySelector('.topbar'),m=document.getElementById('rollmenu'),b=document.getElementById('burger');if(!t||!m)return;function place(){m.style.setProperty('top',Math.round(t.getBoundingClientRect().bottom)+'px','important')}place();window.addEventListener('resize',place);window.addEventListener('scroll',place,{passive:true});if(b)b.addEventListener('click',function(){requestAnimationFrame(place)});m.addEventListener('click',function(e){if(e.target.closest('a')&&b&&m.classList.contains('open'))b.click()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b&&m.classList.contains('open'))b.click()})})();</script><script id="sc-skeleton-js">(function(){var s=document.getElementById('skeleton');if(!s)return;var done=false;function hide(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},500)}window.addEventListener('load',function(){setTimeout(hide,650)});setTimeout(hide,2800);if(document.readyState==='complete')setTimeout(hide,650)})();</script><script id="sc-cinematic-home-js">/*gentle scroll camera: small zoom only, off for reduced motion*/
+(function(){var hero=document.querySelector('.cine-home');if(!hero)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var ticking=false;function update(){ticking=false;var h=hero.offsetHeight||1;var p=Math.min(Math.max(window.scrollY/h,0),1);hero.style.setProperty('--cine-zoom',(1.06+0.05*p).toFixed(3));hero.style.setProperty('--cine-y',(p*16).toFixed(1)+'px');}window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});update();})();
+</script></body></html>
