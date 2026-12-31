@@ -100,12 +100,12 @@ render();})();</script></div></section>
 <script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});</script>
 <div id="cookiebar" style="display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:99;background:#123c33;color:#f6efe3;border:2px solid #191713;box-shadow:6px 6px 0 #191713;padding:16px;border-radius:16px">
-<p style="margin:0 0 12px">We use cookies to improve your visit. By tapping Accept, you agree to our <a style="color:#e8b93e" href="privacy.html">Privacy Policy</a>.</p>
-<button class="btn" onclick="acceptCookies()">ACCEPT COOKIES</button>
+<p style="margin:0 0 12px">We use cookies to improve your visit. Please choose Accept or Decline. Read our <a style="color:#e8b93e" href="privacy.html">Privacy Policy</a>.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" onclick="setCookieChoice('accepted')">ACCEPT</button><button type="button" class="btn" style="background:transparent;color:#f6efe3;border-color:#f6efe3;box-shadow:4px 4px 0 #191713" onclick="setCookieChoice('declined')">DECLINE</button></div>
 </div>
 <script>
-if(!localStorage.getItem('cookiesAccepted')){document.getElementById('cookiebar').style.display='block';}
-function acceptCookies(){localStorage.setItem('cookiesAccepted','yes');document.getElementById('cookiebar').style.display='none';}
+if(!localStorage.getItem('cookieChoice')&&!localStorage.getItem('cookiesAccepted')){document.getElementById('cookiebar').style.display='block';}
+function setCookieChoice(choice){localStorage.setItem('cookieChoice',choice);localStorage.removeItem('cookiesAccepted');document.getElementById('cookiebar').style.display='none';}function acceptCookies(){setCookieChoice('accepted');}function declineCookies(){setCookieChoice('declined');}
 </script>
 <script>/*revealFallback*/setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<window.innerHeight)e.classList.add('in');});},400);</script>
 <style id="tablet-menubar-fix">/* iPad/tablet: menu sits below header, never behind it */
