@@ -276,6 +276,13 @@ footer{margin-top:58px}
 .combo-option .combo-stepper b{min-width:18px;text-align:center}
 .combo-option.on{border-color:var(--green2)!important;background:#eef7ee!important;box-shadow:0 8px 18px rgba(27,87,71,.16)}
 @media (prefers-reduced-motion:reduce){.tm-map,.tm-table,.tm-pulse{animation:none!important;transition:none!important}}
+
+/* Checkout/cart full-screen on phones and tablets (fix half-screen drawer) */
+@media(max-width:900px){
+ .drawer{left:0;right:0;top:0;width:100vw;max-width:none;height:100dvh;box-shadow:none}
+ .dhead,.dbody,.dfoot{padding-inline:max(20px,calc((100vw - 560px)/2))}
+ .dbody{padding-top:18px;padding-bottom:18px}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Star's Cafe">
