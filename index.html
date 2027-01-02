@@ -203,13 +203,13 @@ input[aria-invalid="true"]{border-color:#8a1f1f!important;box-shadow:3px 3px 0 r
 </style><style id="sc-cinematic-home">/*Cinematic rules 31Dec2026 homepage: full-bleed indoor/outdoor photos, low-key dark grade, moderate type in scene, depth vignette, gentle scroll camera*/
 .cine-home{position:relative;overflow:hidden;isolation:isolate;background:#0c0a06;color:#f6efe3;padding:0;min-height:min(680px,88vh);display:flex;align-items:flex-end;--cine-zoom:1.06;--cine-y:0px}
 .cine-slides{position:absolute;inset:0;min-height:0!important;border:none!important;background:#0c0a06}
-.cine-slides img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;display:block;opacity:0;transition:opacity 1.1s ease;filter:brightness(.72) saturate(1.05) contrast(1.04);transform:scale(var(--cine-zoom)) translateY(var(--cine-y));will-change:transform,opacity}
+.cine-slides img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;display:block;opacity:0;transition:opacity 1.1s ease;filter:brightness(1.04) saturate(1.06) contrast(1.02);transform:scale(var(--cine-zoom)) translateY(var(--cine-y));will-change:transform,opacity}
 .cine-slides img.active{opacity:1;animation:none}
 .cine-slides .pos-front{object-position:center 30%}
 .cine-slides .pos-inside{object-position:center 42%}
 .cine-slides .pos-seating{object-position:center 48%}
-.cine-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,10,6,.88) 0%,rgba(12,10,6,.55) 52%,rgba(12,10,6,.14) 100%),linear-gradient(0deg,rgba(12,10,6,.95) 0%,rgba(12,10,6,.30) 48%,rgba(12,10,6,.08) 100%)}
-.cine-home::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 78% at 68% 34%,transparent 46%,rgba(12,10,6,.55) 100%)}
+.cine-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(12,10,6,.60) 0%,rgba(12,10,6,.26) 52%,rgba(12,10,6,.03) 100%),linear-gradient(0deg,rgba(12,10,6,.66) 0%,rgba(12,10,6,.10) 48%,rgba(12,10,6,.01) 100%)}
+.cine-home::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 78% at 68% 34%,transparent 55%,rgba(12,10,6,.26) 100%)}
 .cine-inner{position:relative;z-index:2;display:block;width:100%;max-width:980px;margin:auto;padding:120px 20px 56px}
 .cine-inner>div{max-width:640px}
 .cine-home .reveal{opacity:1!important;transform:none!important}
@@ -231,7 +231,7 @@ input[aria-invalid="true"]{border-color:#8a1f1f!important;box-shadow:3px 3px 0 r
 .cine-frame img{display:block;width:100%;height:540px;object-fit:cover;object-position:center 26%;border:none!important;border-radius:0;filter:brightness(.9) saturate(1.05) contrast(1.03)}
 .cine-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(12,10,6,.72) 0%,transparent 42%),radial-gradient(95% 80% at 50% 40%,transparent 55%,rgba(12,10,6,.45) 100%)}
 .cine-frame figcaption{position:absolute;left:16px;bottom:14px;z-index:2;background:rgba(12,10,6,.66);color:#f6efe3;border:1.5px solid #e8b93e;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800}
-@media(max-width:640px){.cine-home{min-height:620px}.cine-inner{padding:96px 20px 40px}.cine-shade{background:linear-gradient(0deg,rgba(12,10,6,.96) 0%,rgba(12,10,6,.60) 54%,rgba(12,10,6,.16) 100%)}.cine-cta .btn{flex:1 1 40%;min-width:0;padding:12px 4px;font-size:11px}.cine-home .slidearrow{bottom:18px}.cine-home #prevSlide{right:72px}.cine-home #nextSlide{right:18px}.cine-frame img{height:440px}}
+@media(max-width:640px){.cine-home{min-height:620px}.cine-inner{padding:96px 20px 40px}.cine-shade{background:linear-gradient(0deg,rgba(12,10,6,.72) 0%,rgba(12,10,6,.28) 54%,rgba(12,10,6,.04) 100%)}.cine-cta .btn{flex:1 1 40%;min-width:0;padding:12px 4px;font-size:11px}.cine-home .slidearrow{bottom:18px}.cine-home #prevSlide{right:72px}.cine-home #nextSlide{right:18px}.cine-frame img{height:440px}}
 @media(prefers-reduced-motion:reduce){.cine-slides img{transform:none;transition:none}}
 </style></head><body><div id="skeleton" aria-hidden="true"><div class="sk"><div class="sk-bar" style="width:45%"></div><div class="sk-bar sk-hero"></div><div class="sk-bar" style="width:70%"></div><div class="sk-bar" style="width:55%"></div><div class="sk-row"><div class="sk-bar sk-card"></div><div class="sk-bar sk-card"></div><div class="sk-bar sk-card"></div></div></div></div><noscript><style>#skeleton{display:none}</style></noscript>
 </div>
@@ -274,11 +274,9 @@ b.onclick=function(){var open=m.classList.toggle('open');b.classList.toggle('ope
 <section id="birthday"><div class="inner">
 <h2>Birthday parties at Star's Cafe</h2>
 <p>Celebrate your special day with us in Nalasopara East. Cake, decoration aur cafe wali feeling, sab ek jagah.</p>
-<style>.bday-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.bday-photos figure{margin:0;background:#fff8ec;border:2px solid #191713;border-radius:16px;box-shadow:5px 5px 0 #191713;overflow:hidden}.bday-photos img{display:block;width:100%;height:220px;object-fit:cover}.bday-photos figcaption{padding:10px 12px;font-size:13px;font-weight:700;line-height:1.35}@media(max-width:720px){.bday-photos{grid-template-columns:1fr 1fr}.bday-photos img{height:180px}}</style>
+<style>.bday-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}.bday-photos figure{margin:0;background:#fff8ec;border:2px solid #191713;border-radius:16px;box-shadow:5px 5px 0 #191713;overflow:hidden}.bday-photos img{display:block;width:100%;height:300px;object-fit:cover}.bday-photos figcaption{padding:10px 12px;font-size:13px;font-weight:700;line-height:1.35}@media(max-width:720px){.bday-photos{grid-template-columns:1fr 1fr}.bday-photos img{height:180px}}</style>
 <div class="bday-photos" aria-label="Birthday decoration photos at Star's Cafe">
-<figure><img src="images/birthday-deco-1.svg" width="720" height="540" loading="lazy" decoding="async" alt="Black and gold 18th birthday decoration with balloons, fairy lights and photos at Star's Cafe"><figcaption>Black and gold birthday setup</figcaption></figure>
 <figure><img src="images/birthday-deco-2.svg" width="720" height="960" loading="lazy" decoding="async" alt="Gold and black balloons on the ceiling above an 18th birthday photo wall at Star's Cafe"><figcaption>Balloons, lights and your photos</figcaption></figure>
-<figure><img src="images/birthday-deco-3.svg" width="720" height="540" loading="lazy" decoding="async" alt="Happy Birthday banner with gold 18 balloons and photo wall at Star's Cafe"><figcaption>Photo wall for your memories</figcaption></figure>
 <figure><img src="images/birthday-deco-4.svg" width="720" height="540" loading="lazy" decoding="async" alt="Close view of Happy Birthday banner, star balloons and personal photos at Star's Cafe"><figcaption>Beautiful photos, zero tension</figcaption></figure>
 </div>
 <div class="bday-grid">
