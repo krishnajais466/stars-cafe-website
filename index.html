@@ -225,6 +225,24 @@ footer{margin-top:58px}
 .combo-msg.ok{background:#eaf7ee;color:#17663a;border:1px solid #bfe3ca}
 @media(max-width:560px){.combo-options{grid-template-columns:1fr 1fr}.combo-option{padding:12px;min-height:70px}.combo-steps{gap:8px}.combo-step{padding:11px 6px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}#menuList .item{animation:none}}
+
+/* Cafe Catch game */
+.game-card{background:#fff;border:1px solid #eee5d3;border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(18,60,51,.07)}
+.gamehud{margin:0 0 12px}.gamehud>span{min-width:82px;text-align:center}.gamehud>span span{border:0;padding:0;background:transparent}
+.game-controls{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 12px}.game-controls .btn{flex:1 1 96px;min-height:46px}
+.game-controls .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.gamebox{height:340px;background:linear-gradient(180deg,#17493d,#0d2f28);border:1px solid #d8c9a8;touch-action:none;outline:none}
+.gamebox:focus-visible{box-shadow:0 0 0 4px rgba(217,164,65,.45)}
+.gamebox:before{content:"";position:absolute;inset:auto 0 42px;height:1px;background:rgba(255,255,255,.18)}
+.fall-item{position:absolute;width:74px;min-height:42px;margin-left:-37px;border-radius:999px;display:grid;place-items:center;padding:7px 6px;background:#fff8ec;color:#123c33;border:2px solid #d9a441;font-size:13px;font-weight:900;line-height:1.05;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.22);will-change:transform;user-select:none}
+.fall-item.bad{background:#ffe8e2;border-color:#c94f3d;color:#8f2d20}
+.fall-item small{display:block;font-size:10px;color:#b45f22;letter-spacing:.04em}
+.basket{position:absolute;bottom:12px;width:104px;height:34px;margin-left:-52px;border-radius:8px 8px 22px 22px;background:#d9a441;border:3px solid #fff0cf;color:#231a08;display:grid;place-items:center;font-weight:900;font-size:13px;box-shadow:0 10px 22px rgba(0,0,0,.28);will-change:transform;user-select:none}
+.game-pop{position:absolute;transform:translate(-50%,-50%);color:#fff;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none;animation:gamePop .65s ease-out both}
+@keyframes gamePop{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-34px}}
+.game-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#f3e7cf;padding:24px;font-weight:750;line-height:1.55}
+@media(max-width:560px){.game-card{padding:13px}.gamebox{height:330px}.gamehud span{min-width:70px;padding-inline:8px}.fall-item{width:68px;margin-left:-34px;font-size:12px}.basket{width:96px;margin-left:-48px}}
+@media(prefers-reduced-motion:reduce){.game-pop{animation:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -460,12 +478,14 @@ footer{margin-top:58px}
 </div></div></div></section>
 
 <section id="games"><div class="wrap reveal">
-<div class="eyebrow">Games</div><h2>Waiting for your order? Play.</h2>
-<p class="sub">Catch the star as many times as you can in 20 seconds. Just for fun at the cafe.</p>
-<div class="gamehud"><span>Score: <span id="gScore">0</span></span><span>Best: <span id="gBest">0</span></span><span>Time: <span id="gTime">20</span>s</span>
-<button class="btn btn-green" id="gStart" type="button" style="padding:9px 16px">Start Game</button></div>
-<div class="gamebox" id="gameBox" aria-label="Star catch mini game"></div>
-<p class="note" id="gMsg" aria-live="polite">Tap Start, then tap the golden star.</p>
+<div class="eyebrow">Games</div><h2>Cafe Catch</h2>
+<p class="sub">Move the tray and catch coffee, pizza, burgers and more. Avoid the chilli. You get 45 seconds and 3 lives, and the speed rises as you score.</p>
+<div class="game-card">
+<div class="gamehud" aria-label="Game score"><span>Score: <span id="gScore">0</span></span><span>Best: <span id="gBest">0</span></span><span>Time: <span id="gTime">45</span>s</span><span>Level: <span id="gLevel">1</span></span><span>Lives: <span id="gLives">3</span></span></div>
+<div class="game-controls"><button class="btn btn-green" id="gStart" type="button">Start</button><button class="btn btn-line" id="gStop" type="button" disabled>Stop</button><button class="btn btn-ghost" id="gReset" type="button" style="background:#f7efdd;color:#8a4d16;border:1px solid #f0e2c9">Reset</button></div>
+<div class="gamebox" id="gameBox" tabindex="0" role="application" aria-label="Cafe Catch game. Drag, move mouse, or use left and right arrow keys to move the tray."><div class="game-empty" id="gEmpty">Tap Start.<br>Drag on phone, move mouse, or use arrow keys.</div><div class="basket" id="gBasket" aria-hidden="true">TRAY</div></div>
+<p class="note" id="gMsg" aria-live="polite" style="margin:12px 2px 0">Catch good items for points. Chilli and missed items cost a life.</p>
+</div>
 </div></section>
 
 <section id="story"><div class="wrap reveal">
@@ -532,7 +552,7 @@ footer{margin-top:58px}
 <p><a href="https://stars-cafe-website.vercel.app/privacy.html">Privacy Policy</a><br><a href="https://stars-cafe-website.vercel.app/terms.html">Terms and Conditions</a></p></div>
 </div>
 <div class="bigword">STAR'S CAFE</div>
-<p style="text-align:center;font-size:14px">© 2027 Star's Cafe. Preview design, not live yet.</p>
+<p style="text-align:center;font-size:14px">© 2027 Star's Cafe.</p>
 </div></footer>
 
 <nav class="glassbar" aria-label="Quick actions">
@@ -556,7 +576,7 @@ footer{margin-top:58px}
 <a href="#location">Contact<small>Call, WhatsApp, address</small></a>
 <a href="#job">Job<small>Apply on WhatsApp</small></a>
 <a href="#offers">Offers<small>Student and combo offers</small></a>
-<a href="#games">Games<small>Play Star Catch</small></a>
+<a href="#games">Games<small>Play Cafe Catch</small></a>
 <a href="#location">Location<small>Near Achole Talav Gate No. 2</small></a>
 <a href="https://share.google/OY9cJPErdoLdT4YHh" target="_blank" rel="noopener">Google Review<small>Rate us on Google</small></a>
 <a href="https://stars-cafe-website.vercel.app/privacy.html">Privacy Policy<small>How we use your details</small></a>
@@ -698,17 +718,39 @@ function jobSend(){let p=$("#jobPhone").value.replace(/\D/g,"");if(p.length===12
  const t=`Hello Star's Cafe, I want to apply for a job.\n\nName: ${job.name}\nWhatsApp: ${job.phone}\nWork: ${job.work}\nPlease share the details. Thank you.`;
  window.open("https://wa.me/"+CAFE_WA+"?text="+encodeURIComponent(t),"_blank","noopener");
  $("#jobStep").innerHTML=`<div class="success"><h3 style="color:var(--green)">WhatsApp opened</h3><p class="note">Press send in WhatsApp to apply.</p></div>`;}
-/* Game */
-let gScore=0,gBest=+(localStorage.getItem("starsGameBest")||0),gTimer=null,gLeft=20;
+/* Cafe Catch game */
+const gameBox=$("#gameBox"),gBasket=$("#gBasket"),gStart=$("#gStart"),gStop=$("#gStop"),gReset=$("#gReset");
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const goodItems=[["Coffee",10],["Pizza",20],["Burger",15],["Mojito",15],["Fries",10],["Shake",20],["Pasta",15]];
+let gScore=0,gBest=+(localStorage.getItem("starsCafeCatchBest")||0),gLeft=45,gLives=3,gLevel=1,gPlaying=false,gPaused=false,gItems=[],gBasketX=.5,gLast=0,gSpawnAt=0,gRaf=null,gSecondAt=0;
 $("#gBest").textContent=gBest;
-function moveStar(){const box=$("#gameBox"),s=$("#starBtn");if(!s)return;const x=Math.random()*(box.clientWidth-60),y=Math.random()*(box.clientHeight-60);s.style.left=x+"px";s.style.top=y+"px";}
-$("#gStart").addEventListener("click",()=>{
- clearInterval(gTimer);gScore=0;gLeft=20;$("#gScore").textContent=0;$("#gTime").textContent=20;$("#gMsg").textContent="Tap the golden star.";
- $("#gameBox").innerHTML=`<button class="star" id="starBtn" type="button" aria-label="Catch the star"><svg viewBox="0 0 64 64"><path d="M32 4l8.5 19L61 25.5 45.5 39.5 50 60 32 49.5 14 60l4.5-20.5L3 25.5 23.5 23z" fill="#d9a441" stroke="#f3e3bd" stroke-width="2"/></svg></button>`;
- moveStar();
- $("#starBtn").addEventListener("click",()=>{gScore++;$("#gScore").textContent=gScore;moveStar()});
- gTimer=setInterval(()=>{gLeft--;$("#gTime").textContent=gLeft;if(gLeft<=0){clearInterval(gTimer);if(gScore>gBest){gBest=gScore;localStorage.setItem("starsGameBest",gBest);$("#gBest").textContent=gBest}$("#gMsg").textContent="Time up. Your score is "+gScore+". Tap Start to play again.";$("#gameBox").innerHTML="";}},1000);
-});
+function gHud(){$("#gScore").textContent=gScore;$("#gBest").textContent=gBest;$("#gTime").textContent=Math.max(0,Math.ceil(gLeft));$("#gLevel").textContent=gLevel;$("#gLives").textContent=gLives;gStart.textContent=gPaused?"Resume":(gPlaying?"Playing":"Start");gStart.disabled=gPlaying&&!gPaused;gStop.disabled=!gPlaying;gStop.textContent=gPaused?"Stopped":"Stop";}
+function gPlaceBasket(){gBasket.style.left=(gBasketX*100)+"%";}
+function gClearItems(){gItems.forEach(i=>i.el.remove());gItems=[];gameBox.querySelectorAll(".game-pop").forEach(e=>e.remove());}
+function gResetGame(msg){gPlaying=false;gPaused=false;gScore=0;gLeft=45;gLives=3;gLevel=1;gBasketX=.5;gClearItems();if(gRaf)cancelAnimationFrame(gRaf);gRaf=null;const e=$("#gEmpty");if(e)e.style.display="grid";$("#gMsg").textContent=msg||"Tap Start. Drag on phone, move mouse, or use arrow keys.";gPlaceBasket();gHud();}
+function gEnd(msg){gPlaying=false;gPaused=false;if(gRaf)cancelAnimationFrame(gRaf);gRaf=null;if(gScore>gBest){gBest=gScore;localStorage.setItem("starsCafeCatchBest",gBest);}gClearItems();const e=$("#gEmpty");if(e){e.innerHTML="Game over.<br>Score: "+gScore+" &middot; Best: "+gBest;e.style.display="grid";}$("#gMsg").textContent=msg||("Time up. Your score is "+gScore+". Tap Start to play again.");gHud();}
+function gPop(x,y,text){const d=document.createElement("div");d.className="game-pop";d.textContent=text;d.style.left=x+"px";d.style.top=y+"px";gameBox.appendChild(d);setTimeout(()=>d.remove(),700);}
+function gSpawn(){const bad=Math.random()<.16;const pick=goodItems[Math.floor(Math.random()*goodItems.length)];const el=document.createElement("div");el.className="fall-item"+(bad?" bad":"");el.innerHTML=bad?"Chilli<small>AVOID</small>":pick[0]+"<small>+"+pick[1]+"</small>";const x=42+Math.random()*Math.max(40,gameBox.clientWidth-84);el.style.left=x+"px";el.style.top="-48px";gameBox.appendChild(el);gItems.push({el,x,y:-48,points:bad?-1:pick[1],bad,speed:(reducedMotion?92:128)+gLevel*18+Math.random()*42});}
+function gLoop(ts){if(!gPlaying||gPaused)return;if(!gLast)gLast=ts;const dt=Math.min(.04,(ts-gLast)/1000);gLast=ts;gLeft-=dt;gLevel=1+Math.floor(gScore/90)+Math.floor((45-gLeft)/15);if(ts>=gSpawnAt){gSpawn();gSpawnAt=ts+Math.max(430,850-gLevel*55);}
+ const basketY=gameBox.clientHeight-48,basketX=gBasketX*gameBox.clientWidth;
+ for(let i=gItems.length-1;i>=0;i--){const it=gItems[i];it.y+=it.speed*dt;it.el.style.transform="translateY("+it.y+"px)";
+  if(it.y+42>=basketY&&it.y<basketY+34&&Math.abs(it.x-basketX)<78){const y=it.y+20;it.el.remove();gItems.splice(i,1);
+   if(it.bad){gLives--;gPop(it.x,y,"-1 life");$("#gMsg").textContent="Chilli caught. Lives left: "+gLives+".";}
+   else{gScore+=it.points;gPop(it.x,y,"+"+it.points);$("#gMsg").textContent="Nice catch. Score "+gScore+".";}
+   if(gLives<=0){gEnd("No lives left. Your score is "+gScore+". Tap Start to play again.");return;}gHud();continue;}
+  if(it.y>gameBox.clientHeight+8){it.el.remove();gItems.splice(i,1);if(!it.bad){gLives--;$("#gMsg").textContent="Missed one. Lives left: "+gLives+".";if(gLives<=0){gEnd("No lives left. Your score is "+gScore+". Tap Start to play again.");return;}gHud();}}}
+ if(gLeft<=0){gEnd();return;}gHud();gRaf=requestAnimationFrame(gLoop);}
+function gStartGame(){if(gPaused){gPaused=false;gLast=0;$("#gMsg").textContent="Game resumed. Catch the good items.";gHud();gRaf=requestAnimationFrame(gLoop);return;}
+ gScore=0;gLeft=45;gLives=3;gLevel=1;gBasketX=.5;gClearItems();const e=$("#gEmpty");if(e)e.style.display="none";gPlaying=true;gPaused=false;gLast=0;gSpawnAt=0;gPlaceBasket();$("#gMsg").textContent="Catch coffee, pizza and burgers. Avoid chilli.";gHud();gameBox.focus({preventScroll:true});gRaf=requestAnimationFrame(gLoop);}
+gStart.addEventListener("click",gStartGame);
+gStop.addEventListener("click",()=>{if(!gPlaying)return;gPaused=true;if(gRaf)cancelAnimationFrame(gRaf);gRaf=null;$("#gMsg").textContent="Game stopped. Tap Resume to continue or Reset to start fresh.";gHud();});
+gReset.addEventListener("click",()=>gResetGame("Game reset. Tap Start when ready."));
+function gMove(clientX){const r=gameBox.getBoundingClientRect();gBasketX=Math.max(.15,Math.min(.85,(clientX-r.left)/r.width));gPlaceBasket();}
+gameBox.addEventListener("pointerdown",e=>{gMove(e.clientX);gameBox.setPointerCapture&&gameBox.setPointerCapture(e.pointerId);});
+gameBox.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)gMove(e.clientX);});
+gameBox.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();gBasketX=Math.max(.15,Math.min(.85,gBasketX+(e.key==="ArrowRight"?.07:-.07)));gPlaceBasket();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&gPlaying&&!gPaused)gStop.click();});
+gPlaceBasket();gHud();
 /* Reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 $$(".reveal").forEach(el=>io.observe(el));
