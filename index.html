@@ -229,6 +229,70 @@ footer{margin-top:58px}
 .game-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#f3e7cf;padding:24px;font-weight:750;line-height:1.55}
 @media(max-width:560px){.game-card{padding:13px}.gamebox{height:330px}.gamehud span{min-width:70px;padding-inline:8px}.fall-item{width:68px;margin-left:-34px;font-size:12px}.basket{width:96px;margin-left:-48px}}
 @media(prefers-reduced-motion:reduce){.game-pop{animation:none}}
+
+/* Enhanced dine-in table map + local current order (no live board / no sync yet) */
+.tm-map{border:3px solid var(--green);border-radius:20px;overflow:hidden;background:#fdf6e3;box-shadow:inset 0 0 0 2px #fff,0 12px 28px rgba(18,60,51,.14);margin-top:14px;animation:tmIn .55s ease both}
+@keyframes tmIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.tm-kitchen{background:repeating-linear-gradient(45deg,#7c4a21 0 14px,#8a5a2b 14px 28px);color:#fff;text-align:center;font-size:11px;font-weight:900;letter-spacing:3px;padding:9px}
+.tm-zones{display:grid;grid-template-rows:196px 268px}
+.tm-zone{position:relative;overflow:hidden}
+.tm-zone.in{background:radial-gradient(circle at 18% 30%,rgba(217,164,65,.22),transparent 90px),radial-gradient(circle at 84% 26%,rgba(217,164,65,.18),transparent 90px),repeating-linear-gradient(90deg,rgba(185,130,46,.10) 0 2px,transparent 2px 34px),repeating-linear-gradient(0deg,rgba(185,130,46,.10) 0 2px,transparent 2px 34px),#fdf1dc;border-bottom:3px solid #d8c49a}
+.tm-zone.out{background:radial-gradient(circle at 12% 88%,rgba(34,197,94,.16),transparent 100px),radial-gradient(circle at 90% 12%,rgba(34,197,94,.14),transparent 100px),repeating-linear-gradient(45deg,rgba(27,87,71,.07) 0 10px,transparent 10px 22px),#eef7ee}
+.tm-zlabel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-weight:900;letter-spacing:5px;color:rgba(18,60,51,.20);font-size:16px;white-space:nowrap;pointer-events:none}
+.tm-counter{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#d9a441,#b9822e);color:#fff;border-radius:0 0 14px 14px;font-size:10px;font-weight:900;letter-spacing:2px;text-align:center;padding:9px 26px 11px;box-shadow:0 6px 12px rgba(138,90,43,.35);border:2px solid #96690f;border-top:none;z-index:2}
+.tm-counter:after{content:"";position:absolute;left:14px;right:14px;bottom:-13px;height:7px;background:radial-gradient(circle at 8px 50%,#8a5a2b 5px,transparent 6px),radial-gradient(circle at 50% 50%,#8a5a2b 5px,transparent 6px),radial-gradient(circle at calc(100% - 8px) 50%,#8a5a2b 5px,transparent 6px)}
+.tm-lamp{position:absolute;top:0;width:2px;height:26px;background:#b08968;z-index:1}
+.tm-lamp:after{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:20px;height:13px;background:radial-gradient(circle at 50% 100%,#ffe9b0,#e8b23a);border-radius:10px 10px 4px 4px;box-shadow:0 8px 18px 6px rgba(217,164,65,.45)}
+.tm-plant{position:absolute;width:30px;height:30px;pointer-events:none;z-index:1}
+.tm-path{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:54px;height:118px;background:repeating-linear-gradient(0deg,rgba(224,122,47,.32) 0 9px,transparent 9px 20px);border-left:2px dashed rgba(224,122,47,.5);border-right:2px dashed rgba(224,122,47,.5);pointer-events:none}
+.tm-entry{position:relative;background:linear-gradient(90deg,#e07a2f,#c75f16);color:#fff;text-align:center;font-size:11px;font-weight:900;letter-spacing:3px;padding:10px}
+.tm-entry:before,.tm-entry:after{content:"";position:absolute;top:-16px;width:44px;height:16px;border:3px solid #e07a2f;border-bottom:none;border-radius:44px 44px 0 0;opacity:.65}
+.tm-entry:before{left:calc(50% - 46px)}.tm-entry:after{right:calc(50% - 46px)}
+.tm-table{position:absolute;width:92px;height:74px;background:none;border:none;cursor:pointer;padding:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1);z-index:3}
+.tm-table .tm-top{position:absolute;inset:11px 13px;border-radius:16px;border:2.5px solid var(--green2);background:linear-gradient(160deg,#fff,#fdf6e3);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:21px;color:var(--green);box-shadow:0 6px 14px rgba(18,60,51,.16),inset 0 0 0 3px #fff;transition:all .25s;z-index:2;line-height:1.05}
+.tm-table .tm-top small{font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:1px}
+.tm-table .tm-seats{font-size:9px;color:var(--gold2);font-weight:800;letter-spacing:.5px}
+.tm-chair{position:absolute;width:20px;height:13px;border-radius:6px 6px 3px 3px;background:#b08968;border:2px solid #8a5a2b;z-index:1;transition:all .25s}
+.tm-chair.n{top:0;left:50%;transform:translateX(-50%)}.tm-chair.s{bottom:0;left:50%;transform:translateX(-50%) rotate(180deg)}.tm-chair.w{left:0;top:50%;transform:translateY(-50%) rotate(-90deg)}.tm-chair.e{right:0;top:50%;transform:translateY(-50%) rotate(90deg)}
+.tm-table:hover{transform:translateY(-3px)}.tm-table:active{transform:scale(.95)}
+.tm-table.sel{transform:translateY(-5px) scale(1.05)}
+.tm-table.sel .tm-top{background:linear-gradient(160deg,var(--green2),var(--green));color:#fff;border-color:#f5c542;box-shadow:0 0 0 4px rgba(245,197,66,.55),0 14px 26px rgba(18,60,51,.35)}
+.tm-table.sel .tm-top small{color:#cfe8d8}.tm-table.sel .tm-seats{color:#f5c542}.tm-table.sel .tm-chair{background:#f5c542;border-color:var(--gold2)}
+.tm-pulse{position:absolute;top:-4px;right:2px;z-index:4;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #fff;animation:tmPulse 1.8s infinite}
+.tm-table.sel .tm-pulse{display:none}
+@keyframes tmPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.tm-t6{top:64px;left:14px;width:70px;height:96px}.tm-t6 .tm-top{inset:13px 9px}
+.tm-t5{top:70px;right:14px}.tm-t4{top:26px;left:14px}.tm-t3{top:26px;right:14px}.tm-t2{bottom:26px;left:14px}.tm-t1{bottom:26px;right:14px}
+.tm-legend{display:flex;gap:16px;justify-content:center;margin-top:12px;font-size:12px;color:var(--muted);font-weight:700;flex-wrap:wrap}
+.tm-dot{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:2px solid var(--green2);background:#fff}
+.tm-dot.sel{background:var(--green);border-color:#f5c542}
+.tm-selcard{margin-top:14px;border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center;color:var(--muted);font-weight:700;font-size:14px;background:#fff}
+.tm-selcard.on{border:2px solid #f5c542;background:linear-gradient(160deg,#fffdf4,#fdf3d8);color:var(--ink);box-shadow:0 8px 20px rgba(185,130,46,.22)}
+.tm-selcard .big{font-size:19px;font-weight:900;color:var(--green)}
+.tm-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tm-meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;color:var(--green)}
+.pickup-note{margin-top:14px;border:2px solid #f5c542;background:linear-gradient(160deg,#fffdf4,#fdf3d8);border-radius:16px;padding:15px}
+.pickup-note h4{margin:0 0 6px;color:var(--green);font-size:16px}
+.pickup-note p{margin:0;font-weight:650}
+.pickup-call{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:999px;background:linear-gradient(145deg,var(--green2),var(--green));color:#fff!important;font-weight:900;text-decoration:none;box-shadow:0 10px 22px rgba(18,60,51,.28)}
+.current-order{background:#fff;border:2px solid #f5c542;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 10px 24px rgba(185,130,46,.18)}
+.current-order h4{margin:0;color:var(--green);font-size:17px}
+.co-badge{display:inline-block;background:#e7f4ea;color:var(--green2);font-weight:900;font-size:12px;padding:6px 12px;border-radius:999px;margin:8px 0}
+.co-ringwrap{position:relative;width:170px;height:170px;margin:12px auto 4px}
+.co-ringwrap svg{transform:rotate(-90deg)}
+.co-ringbg{stroke:#eee3c8}.co-ringfg{stroke:#b9822e;transition:stroke-dashoffset 1s linear}
+.co-ringmid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.co-clock{font-size:38px;font-weight:900;color:var(--green);line-height:1;font-variant-numeric:tabular-nums}
+.co-cap{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px;margin-top:5px}
+.co-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.co-row:last-child{border-bottom:0}
+.co-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.combo-option .combo-stepper{display:flex;align-items:center;gap:9px;margin-top:10px}
+.combo-option .combo-stepper button{width:34px;height:34px;border-radius:50%;font-weight:900;font-size:16px;border:2px solid var(--line);background:#fff;color:var(--green)}
+.combo-option .combo-stepper button.plus{border-color:var(--green);background:var(--green);color:#fff}
+.combo-option .combo-stepper b{min-width:18px;text-align:center}
+.combo-option.on{border-color:var(--green2)!important;background:#eef7ee!important;box-shadow:0 8px 18px rgba(27,87,71,.16)}
+@media (prefers-reduced-motion:reduce){.tm-map,.tm-table,.tm-pulse{animation:none!important;transition:none!important}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Star's Cafe">
@@ -633,8 +697,30 @@ function renderHomePicks(){
 }
 /* Drawer, bag, checkout */
 let view="bag", step=0;
-const order={name:"",phone:"",type:"Pickup",note:"",consent:false};
-function openDrawer(v){view=v||"bag";$("#drawerWrap").classList.add("open");document.body.style.overflow="hidden";view==="bag"?renderBag():renderStep();}
+const order={name:"",phone:"",type:"Pickup",table:null,zone:"",seats:"",note:"",consent:false};
+
+/* Table map + local current order helpers */
+const TABLES=[{n:6,zone:"Indoor",seats:2},{n:5,zone:"Indoor",seats:4},{n:4,zone:"Outdoor",seats:4},{n:3,zone:"Outdoor",seats:4},{n:2,zone:"Outdoor",seats:4},{n:1,zone:"Outdoor",seats:4}];
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function tableInfo(n){return TABLES.find(t=>t.n===Number(n))||null}
+function plantSVG(style){return `<svg class="tm-plant" style="${style}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-8M12 14C12 9 8 6 3 6c0 5 3 8 9 8zM12 11c0-5 4-8 9-8 0 5-3 8-9 8z" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round"/></svg>`}
+function tableButton(t){const chairs=t.n===6?`<span class="tm-chair n"></span><span class="tm-chair s"></span>`:`<span class="tm-chair n"></span><span class="tm-chair s"></span><span class="tm-chair w"></span><span class="tm-chair e"></span>`;return `<button class="tm-table tm-t${t.n}${order.table===t.n?" sel":""}" type="button" data-table="${t.n}" aria-pressed="${order.table===t.n}" aria-label="Select Table ${t.n}, ${t.zone}, ${t.seats} seats" onclick="pickTable(${t.n})"><span class="tm-pulse"></span>${chairs}<span class="tm-top">${t.n}<small>TABLE</small><span class="tm-seats">${t.seats} SEATS</span></span></button>`}
+function tableMapHTML(){const sel=tableInfo(order.table);return `<div class="tm-map" aria-label="Star's Cafe table map"><div class="tm-kitchen">KITCHEN</div><div class="tm-zones"><div class="tm-zone in"><span class="tm-counter">COUNTER</span><span class="tm-zlabel">INDOOR</span><span class="tm-lamp" style="left:18%"></span><span class="tm-lamp" style="right:18%"></span>${plantSVG("left:6px;bottom:6px")}${plantSVG("right:6px;bottom:6px")}${tableButton(TABLES[0])}${tableButton(TABLES[1])}</div><div class="tm-zone out"><span class="tm-zlabel">OUTDOOR</span><span class="tm-path"></span>${plantSVG("left:6px;top:50%")}${plantSVG("right:6px;top:50%")}${tableButton(TABLES[2])}${tableButton(TABLES[3])}${tableButton(TABLES[4])}${tableButton(TABLES[5])}</div></div><div class="tm-entry">ENTRY &#8593;</div></div><div class="tm-legend"><span><i class="tm-dot"></i>Free</span><span><i class="tm-dot sel"></i>Your Table</span></div><div class="tm-selcard${sel?" on":""}" id="tableSelCard">${sel?`<span class="big">Table ${sel.n} selected</span><div class="tm-meta"><span>${sel.zone}</span><span>${sel.seats} Seats</span><span>30 min timer</span><span>Order yahi serve hoga</span></div>`:"Map par ek table select karo"}</div><div class="err" id="eTable">Please select your table on the map.</div>`}
+function pickTable(n){order.table=Number(n);const t=tableInfo(n);order.zone=t?t.zone:"";order.seats=t?t.seats:"";renderStep();}
+function pickupNoteHTML(){return `<div class="pickup-note"><h4>Pickup Note</h4><p>Please call Star's Cafe to confirm your order.</p><a class="pickup-call" href="tel:+919326222019">Call Star's Cafe &middot; 93262 22019</a></div>`}
+let currentOrder=null;try{currentOrder=JSON.parse(localStorage.getItem("starsCurrentOrder")||"null")}catch(e){currentOrder=null}
+let orderTimer=null;
+function saveCurrentOrder(){try{currentOrder?localStorage.setItem("starsCurrentOrder",JSON.stringify(currentOrder)):localStorage.removeItem("starsCurrentOrder")}catch(e){}}
+function orderLeft(){if(!currentOrder)return 0;if(currentOrder.stoppedAt)return Math.max(0,Math.ceil((currentOrder.endsAt-currentOrder.stoppedAt)/1000));return Math.max(0,Math.ceil((currentOrder.endsAt-Date.now())/1000))}
+function fmtClock(sec){return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function currentOrderHTML(){if(!currentOrder)return "";const left=orderLeft(),isDine=currentOrder.type==="Dine-in";return `<div class="current-order" id="currentOrderBox"><h4>Current Order</h4><span class="co-badge">${isDine?`Table ${currentOrder.table} &middot; ${esc(currentOrder.zone)} &middot; ${currentOrder.seats} Seats`:"Pickup Order"}</span>${isDine?`<div class="co-ringwrap"><svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><circle class="co-ringbg" cx="85" cy="85" r="76" fill="none" stroke-width="12"/><circle class="co-ringfg" data-order-ring cx="85" cy="85" r="76" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="${(477.5*(1-left/1800)).toFixed(1)}"/></svg><div class="co-ringmid"><div class="co-clock" data-order-clock>${fmtClock(left)}</div><div class="co-cap">TABLE TIME LEFT</div></div></div>`:""}<p class="note" style="margin:4px 0 8px"><b>${esc(currentOrder.name)}</b> &middot; ${esc(currentOrder.type)}${currentOrder.note?`<br>Note: ${esc(currentOrder.note)}`:""}</p>${currentOrder.items.map(i=>`<div class="co-row"><span>${esc(i.name)} &times; ${i.qty}${i.note?`<br><small>${esc(i.note)}</small>`:""}</span><b>${money(i.price*i.qty)}</b></div>`).join("")}<div class="totalrow"><span>Total</span><span>${money(currentOrder.total)}</span></div>${currentOrder.type==="Pickup"?pickupNoteHTML():""}<div class="co-actions">${isDine?`<button class="btn btn-line" type="button" onclick="stopOrderTimer()">${currentOrder.stoppedAt?"Resume Timer":"Stop Timer"}</button>`:`<a class="btn btn-line" style="text-align:center;text-decoration:none" href="tel:+919326222019">Call Cafe</a>`}<button class="btn btn-line" type="button" onclick="clearCurrentOrder()">Clear Order</button></div></div>`}
+function tickOrderTimer(){const left=orderLeft();$$("[data-order-clock]").forEach(el=>el.textContent=fmtClock(left));$$("[data-order-ring]").forEach(el=>el.style.strokeDashoffset=(477.5*(1-left/1800)).toFixed(1));if(currentOrder&&currentOrder.type==="Dine-in"&&left<=0&&!currentOrder.stoppedAt){clearInterval(orderTimer);orderTimer=null;}}
+function startOrderTimer(){clearInterval(orderTimer);tickOrderTimer();if(currentOrder&&currentOrder.type==="Dine-in"&&!currentOrder.stoppedAt&&orderLeft()>0)orderTimer=setInterval(tickOrderTimer,1000);}
+function stopOrderTimer(){if(!currentOrder)return;if(currentOrder.stoppedAt){const paused=Date.now()-currentOrder.stoppedAt;currentOrder.endsAt+=paused;currentOrder.stoppedAt=null;}else{currentOrder.stoppedAt=Date.now();clearInterval(orderTimer);orderTimer=null;}saveCurrentOrder();if(view==="bag")renderBag();else if(view==="done")renderDone();startOrderTimer();}
+function clearCurrentOrder(){currentOrder=null;clearInterval(orderTimer);orderTimer=null;saveCurrentOrder();if(view==="bag")renderBag();else if(view==="done")renderDone();}
+function renderDone(){$("#drawerTitle").textContent="Order placed";$("#drawerBody").innerHTML=`<div class="success"><div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><h3 style="color:var(--green)">WhatsApp opened</h3><p class="note">Press send in WhatsApp to place your order. We will confirm there. Your cart has been cleared.</p></div>`+currentOrderHTML();$("#drawerFoot").innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="closeDrawer()">Done</button>`;startOrderTimer();}
+
+function openDrawer(v){view=v||"bag";$("#drawerWrap").classList.add("open");document.body.style.overflow="hidden";view==="bag"?renderBag():view==="done"?renderDone():renderStep();}
 function closeDrawer(){$("#drawerWrap").classList.remove("open");document.body.style.overflow=""}
 $("#bagBtnTop").addEventListener("click",()=>openDrawer("bag"));
 $("#closeDrawer").addEventListener("click",closeDrawer);
@@ -661,27 +747,27 @@ document.addEventListener("keydown",e=>{
 function renderBag(){
  $("#drawerTitle").textContent="Your Cart";
  const ids=Object.keys(cart).filter(id=>cartItem(id));
- if(!ids.length){$("#drawerBody").innerHTML=`<div class="empty">Your cart is empty.<br><br><button class="btn btn-green" type="button" onclick="location.href='menu.html'">See Full Menu</button></div>`;$("#drawerFoot").innerHTML="";return}
- $("#drawerBody").innerHTML=ids.map(id=>{const i=cartItem(id),q=cart[id];return `<div class="crow"><div><h4>${i.name}</h4>${i.note?`<small>${i.note}</small><br>`:""}<small>${money(i.price)} each</small><br><button class="remove" type="button" onclick="setQty('${id}',0)">Remove</button></div><div style="text-align:right"><div class="stepper"><button type="button" onclick="setQty('${id}',${q-1})" aria-label="Remove one ${i.name}">−</button><b>${q}</b><button type="button" onclick="setQty('${id}',${q+1})" aria-label="Add one more ${i.name}">+</button></div><b>${money(i.price*q)}</b></div></div>`}).join("")+`<p class="note">Pay at the cafe. Final bill will be confirmed on WhatsApp.</p>`;
- $("#drawerFoot").innerHTML=`<div class="totalrow"><span>Total</span><span>${money(cartTotal())}</span></div><button class="btn btn-wa" style="width:100%" type="button" onclick="startCheckout()">Checkout</button>`;
+ if(!ids.length){$("#drawerBody").innerHTML=currentOrderHTML()+`<div class="empty">Your cart is empty.<br><br><button class="btn btn-green" type="button" onclick="location.href='menu.html'">See Full Menu</button></div>`;$("#drawerFoot").innerHTML="";startOrderTimer();return}
+ $("#drawerBody").innerHTML=currentOrderHTML()+ids.map(id=>{const i=cartItem(id),q=cart[id];return `<div class="crow"><div><h4>${i.name}</h4>${i.note?`<small>${i.note}</small><br>`:""}<small>${money(i.price)} each</small><br><button class="remove" type="button" onclick="setQty('${id}',0)">Remove</button></div><div style="text-align:right"><div class="stepper"><button type="button" onclick="setQty('${id}',${q-1})" aria-label="Remove one ${i.name}">−</button><b>${q}</b><button type="button" onclick="setQty('${id}',${q+1})" aria-label="Add one more ${i.name}">+</button></div><b>${money(i.price*q)}</b></div></div>`}).join("")+`<p class="note">Pay at the cafe. Final bill will be confirmed on WhatsApp.</p>`;
+ $("#drawerFoot").innerHTML=`<div class="totalrow"><span>Total</span><span>${money(cartTotal())}</span></div><button class="btn btn-wa" style="width:100%" type="button" onclick="startCheckout()">Checkout</button>`;startOrderTimer();
 }
 function startCheckout(){if(!cartCount())return;view="checkout";step=0;renderStep()}
 function prog(){return `<div class="progress" aria-hidden="true"><i style="width:${(step+1)*20}%"></i></div>`}
 function renderStep(){
  $("#drawerTitle").textContent="Checkout";
  const B=$("#drawerBody"),F=$("#drawerFoot");
- if(step===0){B.innerHTML=prog()+`<div class="field"><label for="coName">Your name</label><input id="coName" autocomplete="name" value="${order.name.replace(/"/g,"&quot;")}" placeholder="Example: Rahul"><div class="err" id="eName">Please enter your name.</div></div><p class="note">We use your details only to confirm this order on WhatsApp. See <a href="https://stars-cafe-website.vercel.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>`;
- F.innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="nextStep()">Next</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="openDrawer('bag')">Back to Bag</button>`;setTimeout(()=>$("#coName").focus(),50);}
+ if(step===0){B.innerHTML=prog()+`<div class="field"><label for="coName">Your name</label><input id="coName" autocomplete="name" value="${order.name.replace(/"/g,"&quot;")}" placeholder="Your name"><div class="err" id="eName">Please enter your name.</div></div><p class="note">We use your details only to confirm this order on WhatsApp. See <a href="https://stars-cafe-website.vercel.app/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>`;
+ F.innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="nextStep()">Next</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="openDrawer('bag')">Back to Bag</button>`;setTimeout(()=>$("#coName")?.focus(),50);}
  else if(step===1){B.innerHTML=prog()+`<div class="field"><label for="coPhone">Your WhatsApp number</label><input id="coPhone" inputmode="numeric" autocomplete="tel" maxlength="13" value="${order.phone}" placeholder="10 digit number"><div class="err" id="ePhone">Please enter your 10 digit WhatsApp number.</div></div>`;
- F.innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="nextStep()">Next</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="step=0;renderStep()">Back</button>`;setTimeout(()=>$("#coPhone").focus(),50);}
- else if(step===2){B.innerHTML=prog()+`<div class="field"><label>Order type</label><div class="choices">${["Pickup","Dine-in"].map(t=>`<button class="choice" type="button" aria-pressed="${order.type===t}" onclick="order.type='${t}';renderStep()">${t}${t==="Pickup"?" from cafe":" at cafe"}</button>`).join("")}</div></div><p class="note">Home delivery and online payment are not promised here. Pay at the cafe.</p>`;
- F.innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="step=3;renderStep()">Next</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="step=1;renderStep()">Back</button>`;}
+ F.innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="nextStep()">Next</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="step=0;renderStep()">Back</button>`;setTimeout(()=>$("#coPhone")?.focus(),50);}
+ else if(step===2){B.innerHTML=prog()+`<div class="field"><label>Order type</label><div class="choices">${["Pickup","Dine-in"].map(t=>`<button class="choice" type="button" aria-pressed="${order.type===t}" onclick="order.type='${t}';renderStep()">${t}${t==="Pickup"?" from cafe":" at cafe"}</button>`).join("")}</div></div>${order.type==="Pickup"?pickupNoteHTML():tableMapHTML()}<p class="note" style="margin-top:14px">Home delivery and online payment are not promised here. Pay at the cafe.</p>`;
+ F.innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="nextStep()">Next</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="step=1;renderStep()">Back</button>`;}
  else if(step===3){B.innerHTML=prog()+`<div class="field"><label for="coNote">Any note? Optional</label><textarea id="coNote" rows="3" placeholder="Less spicy, extra cheese, time of pickup">${order.note}</textarea></div>
  <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="coConsent" ${order.consent?"checked":""} style="width:20px;height:20px;margin-top:2px"><span>I agree to send my name, number and order to Star's Cafe on WhatsApp for order confirmation.</span></label>
  <div class="err" id="eConsent">Please tick the box so we can send your order on WhatsApp.</div>`;
  F.innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="nextStep()">Review Order</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="step=2;renderStep()">Back</button>`;}
  else{const ids=Object.keys(cart).filter(id=>cartItem(id));
- B.innerHTML=prog()+`<div class="card"><h3>Order summary</h3><p><b>Name:</b> ${order.name}<br><b>WhatsApp:</b> ${order.phone}<br><b>Type:</b> ${order.type}${order.note?`<br><b>Note:</b> ${order.note}`:""}</p><hr style="border:0;border-top:1px solid var(--line)">`+
+ B.innerHTML=prog()+`<div class="card"><h3>Order summary</h3><p><b>Name:</b> ${esc(order.name)}<br><b>WhatsApp:</b> ${esc(order.phone)}<br><b>Type:</b> ${order.type}${order.type==="Dine-in"?`<br><b>Table:</b> Table ${order.table} (${esc(order.zone)}, ${order.seats} seats)`:""}${order.note?`<br><b>Note:</b> ${esc(order.note)}`:""}</p>${order.type==="Pickup"?pickupNoteHTML():""}<hr style="border:0;border-top:1px solid var(--line)">`+
  ids.map(id=>`<p style="display:flex;justify-content:space-between;color:var(--ink)"><span>${cartItem(id).name} × ${cart[id]}${cartItem(id).note?`<br><small>${cartItem(id).note}</small>`:""}</span><b>${money(cartItem(id).price*cart[id])}</b></p>`).join("")+
  `<div class="totalrow"><span>Total</span><span>${money(cartTotal())}</span></div><p class="note">Tap Send on WhatsApp. WhatsApp will open with your order ready. Press send there to confirm.</p></div>`;
  F.innerHTML=`<button class="btn btn-wa" style="width:100%" type="button" onclick="sendWhatsApp()">Send on WhatsApp</button><button class="btn btn-line" style="width:100%;margin-top:10px" type="button" onclick="step=3;renderStep()">Back</button>`;}
@@ -689,23 +775,30 @@ function renderStep(){
 function nextStep(){
  if(step===0){order.name=$("#coName").value.trim();if(order.name.length<2){$("#eName").classList.add("show");return}step=1;}
  else if(step===1){let p=$("#coPhone").value.replace(/\D/g,"");if(p.length===12&&p.startsWith("91"))p=p.slice(2);if(!/^[6-9]\d{9}$/.test(p)){$("#ePhone").classList.add("show");return}order.phone=p;step=2;}
+ else if(step===2){if(order.type==="Dine-in"&&!order.table){const e=$("#eTable");if(e)e.classList.add("show");return}step=3;}
  else if(step===3){order.note=$("#coNote").value.trim();order.consent=$("#coConsent").checked;if(!order.consent){$("#eConsent").classList.add("show");return}step=4;}
  renderStep();
 }
 function waText(){
  const lines=["Hello Star's Cafe, I want to order.","","Name: "+order.name,"WhatsApp: "+order.phone,"Order type: "+order.type];
+ if(order.type==="Dine-in")lines.push("Table: Table "+order.table+" ("+order.zone+", "+order.seats+" seats)");
  if(order.note)lines.push("Note: "+order.note);
  lines.push("","My order:");
- Object.keys(cart).filter(id=>cartItem(id)).forEach(id=>{const it=cartItem(id);lines.push(`- ${it.name} x ${cart[id]} = Rs ${it.price*cart[id]}`);if(it.items)it.items.forEach(x=>lines.push(`  ${x.label}: ${x.name} = Rs ${x.price}`));});
+ Object.keys(cart).filter(id=>cartItem(id)).forEach(id=>{const it=cartItem(id);lines.push(`- ${it.name} x ${cart[id]} = Rs ${it.price*cart[id]}`);if(it.items)it.items.forEach(x=>lines.push(`  ${x.label}: ${x.name} x ${x.qty||1} = Rs ${x.price*(x.qty||1)}`));});
  lines.push("","Total: Rs "+cartTotal(),"Please confirm my order. Thank you.");
  return lines.join("\n");
 }
 function sendWhatsApp(){
+ const snapshot=Object.keys(cart).filter(id=>cartItem(id)).map(id=>{const it=cartItem(id);return {id,name:it.name,note:it.note||"",price:it.price,qty:cart[id],items:it.items||null}});
+ const total=cartTotal();
  const url="https://wa.me/"+CAFE_WA+"?text="+encodeURIComponent(waText());
  window.open(url,"_blank","noopener");
- $("#drawerTitle").textContent="Almost done";
- $("#drawerBody").innerHTML=`<div class="success"><div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><h3 style="color:var(--green)">WhatsApp opened</h3><p class="note">Press send in WhatsApp to place your order. We will confirm there.</p></div>`;
- $("#drawerFoot").innerHTML=`<button class="btn btn-green" style="width:100%" type="button" onclick="closeDrawer()">Done</button>`;
+ currentOrder={name:order.name,phone:order.phone,type:order.type,table:order.type==="Dine-in"?order.table:null,zone:order.zone,seats:order.seats,note:order.note,items:snapshot,total:total,startedAt:Date.now(),endsAt:Date.now()+30*60*1000,stoppedAt:null};
+ saveCurrentOrder();
+ cart={};combos={};saveCart();syncCounts();
+ if(typeof renderMenu==="function")try{renderMenu(false)}catch(e){}
+ if(typeof renderHomePicks==="function")try{renderHomePicks()}catch(e){}
+ view="done";renderDone();
 }
 /* Job one-question */
 let jobStep=0;const job={name:"",phone:"",work:"Cafe service"};
